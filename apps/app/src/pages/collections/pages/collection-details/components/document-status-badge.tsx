@@ -15,7 +15,7 @@ interface DocumentStatusBadgeProps {
 export const DocumentStatusBadge = ({ status, error }: DocumentStatusBadgeProps) => {
   const badge = (
     <span className={`badge ${STATUS_TONES[status]} ${status === "processing" ? "" : "badge-dot"}`}>
-      {status === "processing" && <Icon.LoaderCircle size={12} className="animate-spin" aria-hidden />}
+      {status === "processing" && <Icon.LoaderCircle size={16} className="animate-spin" aria-hidden />}
       {STATUS_LABELS[status]}
     </span>
   );

@@ -16,7 +16,7 @@ const ResultDetail = ({ result }: { result: Result }) => (
         <p>{result.expectedAnswer}</p>
         {result.expectedDocumentTitle && (
           <p className="row t-small pt-2">
-            <Icon.FileText size={13} aria-hidden />
+            <Icon.FileText size={16} aria-hidden />
             <span className="t-code">{result.expectedDocumentTitle}</span>
           </p>
         )}
@@ -29,7 +29,7 @@ const ResultDetail = ({ result }: { result: Result }) => (
     {result.judgeReasoning && (
       <div className="note-box tone-mute">
         <div className="t-small row pb-1">
-          <Icon.Sparkles size={13} aria-hidden />
+          <Icon.Sparkles size={16} aria-hidden />
           Judge reasoning
         </div>
         <p className="t-note">{result.judgeReasoning}</p>

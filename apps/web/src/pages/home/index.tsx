@@ -6,7 +6,7 @@ import { Evals } from "./components/evals";
 import { Faq } from "./components/faq";
 import { FinalCta } from "./components/final-cta";
 import { Hero } from "./components/hero";
-import { HowItWorks } from "./components/how-it-works";
+import { HowDemo } from "./components/how-demo";
 import { HybridSearch } from "./components/hybrid-search";
 import { Problem } from "./components/problem";
 import { Stack } from "./components/stack";
@@ -17,7 +17,7 @@ const Home = () => (
     <main>
       <Hero />
       <Problem />
-      <HowItWorks />
+      <HowDemo />
       <HybridSearch />
       <Citations />
       <Evals />

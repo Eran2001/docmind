@@ -3,6 +3,7 @@ import { useLocation } from "@tanstack/react-router";
 import { Sidebar } from "@cloudflare/kumo";
 
 import { AppSidebar } from "@/components/partials/app-sidebar";
+import { CollectionsPanel } from "@/components/partials/collections-panel";
 import { TopBar } from "@/components/partials/top-bar";
 
 import { useScreenSize } from "@/hooks/use-screen-size";
@@ -28,8 +29,12 @@ const useSidebarState = () => {
   return { open: !collapsed, onOpenChange: (open: boolean) => setCollapsed(!open), contained: true };
 };
 
+/* The collections panel sits beside the list and a collection's page. The chat keeps its own columns. */
+const hasPanel = (pathname: string) => /^\/collections(\/[^/]+)?$/.test(pathname);
+
 export const AppShell = ({ children }: { children: ReactNode }) => {
   const sidebar = useSidebarState();
+  const { pathname } = useLocation();
   const [crumbSlot, setCrumbSlot] = useState<HTMLElement | null>(null);
 
   return (
@@ -39,7 +44,7 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
       peekable
       contained={sidebar.contained}
       mobileBreakpoint={768}
-      style={{ "--sidebar-width": "14.75rem" } as CSSProperties}
+      style={{ "--sidebar-width": "14.75rem", "--sidebar-width-icon": "4rem" } as CSSProperties}
       className="app-frame"
     >
       <TopBar onCrumbSlot={setCrumbSlot} />
@@ -47,10 +52,13 @@ export const AppShell = ({ children }: { children: ReactNode }) => {
         <div className="app-side">
           <AppSidebar />
         </div>
-        <div className="app-body">
-          <CrumbSlotContext.Provider value={crumbSlot}>
-            <Suspense fallback={null}>{children}</Suspense>
-          </CrumbSlotContext.Provider>
+        <div className="app-split">
+          {hasPanel(pathname) && <CollectionsPanel />}
+          <div className="app-body">
+            <CrumbSlotContext.Provider value={crumbSlot}>
+              <Suspense fallback={null}>{children}</Suspense>
+            </CrumbSlotContext.Provider>
+          </div>
         </div>
       </div>
     </Sidebar.Provider>

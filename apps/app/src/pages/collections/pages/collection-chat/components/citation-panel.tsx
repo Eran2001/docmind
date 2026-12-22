@@ -78,7 +78,7 @@ export const CitationPanel = ({ collectionId, citation, citations, onSelect, onC
             </span>
             <Link to={routes.collection(collectionId)} className="t-link t-note row gap-1">
               Open document
-              <Icon.ArrowUpRight size={14} />
+              <Icon.ArrowUpRight size={16} />
             </Link>
           </div>
 

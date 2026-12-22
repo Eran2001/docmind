@@ -73,7 +73,7 @@ const CollectionChat = () => {
                 variant="secondary"
                 size="sm"
                 aria-pressed={chat.isPanelOpen}
-                icon={<Icon.PanelRight size={15} />}
+                icon={<Icon.PanelRight size={16} />}
                 onClick={() => useCitationStore.getState().togglePanel(chat.isPanelOpen)}
               >
                 {chat.width >= WIDE_ENOUGH_FOR_LABELS && "Sources"}
@@ -87,7 +87,7 @@ const CollectionChat = () => {
             {chat.isNotFound && (
               <div className="chat-empty">
                 <span className="state-icon">
-                  <Icon.MessageSquare size={18} />
+                  <Icon.MessageSquare size={20} />
                 </span>
                 <h2 className="t-page">Conversation not found</h2>
                 <p className="state-text">It may have been deleted.</p>

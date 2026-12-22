@@ -1,13 +1,14 @@
 import { Button } from "@cloudflare/kumo";
 
 import * as Icon from "@/components/icons";
+import { NewCollectionDialog } from "@/components/partials/new-collection-dialog";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { EmptyList } from "@/components/shared/empty-list";
+import { FolderArt } from "@/components/shared/folder-art";
 import { PageHeader, PageShell } from "@/components/shared/page-shell";
 import { SearchBox } from "@/components/shared/search-box";
 
 import { CollectionCard } from "./components/collection-card";
-import { NewCollectionDialog } from "./components/new-collection-dialog";
 import { useCollectionsPage } from "./use-collections-page";
 
 const PLACEHOLDER_COUNT = 3;
@@ -27,7 +28,7 @@ const Collections = () => {
       </PageHeader>
 
       {(page.items.length > 0 || page.isSearching) && (
-        <div className="row">
+        <div className="row filter-row">
           <SearchBox label="Filter collections" placeholder="Filter collections" value={page.query} onChange={page.setQuery} />
         </div>
       )}
@@ -35,11 +36,10 @@ const Collections = () => {
       {page.isLoading && (
         <ul className="card-grid" aria-hidden="true">
           {Array.from({ length: PLACEHOLDER_COUNT }, (_, index) => (
-            <li key={index} className="panel panel-pad grid gap-3">
-              <span className="kpi-icon" />
-              <span className="t-card">Loading collection</span>
-              <span className="t-note">Loading the collection description</span>
-              <span className="t-small">0 documents · Updated just now</span>
+            <li key={index} className="folder-card">
+              <FolderArt filled />
+              <span className="folder-card-name">Loading collection</span>
+              <span className="folder-card-meta">0 documents · Updated just now</span>
             </li>
           ))}
         </ul>

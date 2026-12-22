@@ -35,7 +35,7 @@ export const ResultsTab = ({ hasRuns, run, isRunLoading, isRunning, onRun }: Res
       <section className="panel">
         <div className="state">
           <span className="state-icon">
-            <Icon.LoaderCircle size={18} className="animate-spin" />
+            <Icon.LoaderCircle size={20} className="animate-spin" />
           </span>
           <h3 className="t-section">
             Grading questions… {run.progress.done}/{run.progress.total}

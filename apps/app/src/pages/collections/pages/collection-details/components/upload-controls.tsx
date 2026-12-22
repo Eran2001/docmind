@@ -38,7 +38,7 @@ export const Dropzone = ({ handlers, inputRef }: DropzoneProps) => {
       onDragLeave={() => setOver(false)}
       onDrop={handleDrop}
     >
-      <span className="state-icon">{handlers.isUploading ? <Icon.LoaderCircle size={18} className="animate-spin" /> : <Icon.Upload size={18} />}</span>
+      <span className="state-icon">{handlers.isUploading ? <Icon.LoaderCircle size={20} className="animate-spin" /> : <Icon.Upload size={20} />}</span>
       <span className="t-medium">{isOver ? "Release to upload" : handlers.isUploading ? "Uploading…" : "Upload documents"}</span>
       <span className="t-note">
         Drop PDF, DOC, DOCX, TXT or MD, up to 20 MB each, or <span className="t-link">browse files</span>

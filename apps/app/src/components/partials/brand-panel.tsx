@@ -24,7 +24,7 @@ export const BrandPanel = () => (
         <span className="brand-cite">{BRAND_EXAMPLE.marker}</span>
       </p>
       <div className="brand-source">
-        <Icon.FileText size={14} />
+        <Icon.FileText size={16} />
         <span>{BRAND_EXAMPLE.source}</span>
       </div>
     </div>

@@ -23,6 +23,7 @@ export {
   FileType,
   FlaskConical,
   Folder,
+  FolderOpen,
   FolderPlus,
   Globe,
   Image,

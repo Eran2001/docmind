@@ -15,10 +15,8 @@ const applyTheme = (dark: boolean) => {
   document.documentElement.dataset.mode = dark ? "dark" : "light";
 };
 
-const readPreference = () => {
-  const stored = localStorage.getItem(STORAGE_KEY);
-  return stored === "dark" || (stored === null && window.matchMedia("(prefers-color-scheme: dark)").matches);
-};
+/* The product is dark first: someone who has never chosen gets the dark theme, whatever their system says. */
+const readPreference = () => localStorage.getItem(STORAGE_KEY) !== "light";
 
 const initialDark = readPreference();
 applyTheme(initialDark);

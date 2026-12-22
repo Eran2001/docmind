@@ -52,7 +52,7 @@ export const MessageActions = ({ message, conversationId, stoppedTokens }: Messa
         aria-label="Good answer"
         aria-pressed={isUp}
         disabled={feedback.isPending}
-        icon={<Icon.ThumbsUp size={15} />}
+        icon={<Icon.ThumbsUp size={16} />}
         onClick={() => !isUp && feedback.mutate({ messageId: message.id, rating: 1 })}
       />
       <FeedbackPopover message={message} conversationId={conversationId} />
@@ -61,7 +61,7 @@ export const MessageActions = ({ message, conversationId, stoppedTokens }: Messa
         size="sm"
         shape="square"
         aria-label="Copy answer"
-        icon={copied ? <Icon.Check size={15} /> : <Icon.Copy size={15} />}
+        icon={copied ? <Icon.Check size={16} /> : <Icon.Copy size={16} />}
         onClick={handleCopy}
       />
       <span className="t-small t-code ml-auto pl-3 whitespace-nowrap">{formatMeta(message, stoppedTokens)}</span>

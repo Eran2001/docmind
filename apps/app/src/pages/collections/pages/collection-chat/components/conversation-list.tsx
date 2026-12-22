@@ -29,7 +29,7 @@ export const ConversationList = ({ collectionId, conversations, isLoading, hasMo
   return (
     <div className="conversation-list">
       <div className="p-3">
-        <LinkButton variant="secondary" href={routes.chat(collectionId)} icon={<Icon.SquarePen size={15} />} className="w-full justify-center">
+        <LinkButton variant="secondary" href={routes.chat(collectionId)} icon={<Icon.SquarePen size={16} />} className="w-full justify-center">
           New chat
         </LinkButton>
       </div>
@@ -39,7 +39,7 @@ export const ConversationList = ({ collectionId, conversations, isLoading, hasMo
         {groups.map((group) => (
           <div key={group.label}>
             <div className="t-small px-3 pt-3 pb-1.5">{group.label}</div>
-            <div className="grid gap-px">
+            <div className="conversation-group">
               {group.items.map((conversation) => (
                 <Link
                   key={conversation.id}

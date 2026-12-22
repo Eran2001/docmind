@@ -44,11 +44,13 @@ interface PageHeaderProps {
   count?: number;
   /** The list this page was opened from. Shows a back arrow left of the title. */
   backTo?: string;
+  /** Beside the title, such as a menu to switch to another record. */
+  titleEnd?: ReactNode;
   /** Buttons on the right. */
   children?: ReactNode;
 }
 
-export const PageHeader = ({ title, description, eyebrow, count, backTo, children }: PageHeaderProps) => (
+export const PageHeader = ({ title, description, eyebrow, count, backTo, titleEnd, children }: PageHeaderProps) => (
   <div className="page-head">
     <div className="page-head-text">
       <div className="flex items-start gap-3">
@@ -58,6 +60,7 @@ export const PageHeader = ({ title, description, eyebrow, count, backTo, childre
           <div className="row">
             <h1 className="t-page">{title}</h1>
             {count !== undefined && <span className="badge tone-mute">{count}</span>}
+            {titleEnd}
           </div>
           <p className="t-sub">{description}</p>
         </div>

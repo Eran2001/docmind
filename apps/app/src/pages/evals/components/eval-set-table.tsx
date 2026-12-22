@@ -34,7 +34,7 @@ export const EvalSetTable = ({ sets }: { sets: EvalSetSummary[] }) => {
               </td>
               <td data-label="Collection">
                 <span className="row flex-nowrap gap-1.5">
-                  <Icon.Folder size={14} className="t-sub" aria-hidden />
+                  <Icon.Folder size={16} className="t-sub" aria-hidden />
                   {set.collectionName}
                 </span>
               </td>

@@ -41,7 +41,7 @@ export const FeedbackPopover = ({ message, conversationId }: FeedbackPopoverProp
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <Popover.Trigger
-        render={<Button variant="ghost" size="sm" shape="square" aria-label="Bad answer" aria-pressed={isDown} icon={<Icon.ThumbsDown size={15} />} />}
+        render={<Button variant="ghost" size="sm" shape="square" aria-label="Bad answer" aria-pressed={isDown} icon={<Icon.ThumbsDown size={16} />} />}
       />
       <Popover.Content className="w-80 p-4">
         <div className="grid gap-3">

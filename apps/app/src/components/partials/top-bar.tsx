@@ -10,7 +10,7 @@ import { useThemeStore } from "@/stores/theme-store";
 /** Opens the sidebar drawer on a phone. */
 const MenuButton = () => {
   const { toggleSidebar } = useSidebar();
-  return <Button variant="ghost" shape="square" aria-label="Open menu" icon={<Icon.Menu size={18} />} onClick={toggleSidebar} />;
+  return <Button variant="ghost" shape="square" aria-label="Open menu" icon={<Icon.Menu size={20} />} onClick={toggleSidebar} />;
 };
 
 const ThemeButton = () => {

@@ -30,14 +30,14 @@ export const AssistantMessage = ({ message, conversationId, activeMarker, stoppe
     <article className="message-assistant">
       {(isSearching || isWriting) && (
         <div role="status" className="row t-sub">
-          <Icon.LoaderCircle size={15} className="animate-spin" aria-hidden />
+          <Icon.LoaderCircle size={16} className="animate-spin" aria-hidden />
           {isSearching ? "Searching your documents…" : "Writing the answer…"}
         </div>
       )}
 
       {!isStreaming && message.retrieval && (
         <div className="row t-small">
-          <Icon.Search size={12} aria-hidden />
+          <Icon.Search size={16} aria-hidden />
           Searched {message.retrieval.documents} {message.retrieval.documents === 1 ? "document" : "documents"} · {message.retrieval.passages} passages
         </div>
       )}
@@ -54,7 +54,7 @@ export const AssistantMessage = ({ message, conversationId, activeMarker, stoppe
 
       {wasStopped && !isStreaming && (
         <div className="row t-note">
-          <Icon.Square size={13} aria-hidden />
+          <Icon.Square size={16} aria-hidden />
           Response stopped
         </div>
       )}

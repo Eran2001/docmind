@@ -3,6 +3,7 @@ import { useParams } from "@tanstack/react-router";
 import { Button, LinkButton } from "@cloudflare/kumo";
 
 import * as Icon from "@/components/icons";
+import { CollectionSwitcher } from "@/components/partials/collection-switcher";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { EmptyList } from "@/components/shared/empty-list";
 import { PageHeader, PageShell } from "@/components/shared/page-shell";
@@ -43,6 +44,7 @@ const CollectionDetails = () => {
         title={page.collection?.name ?? "Loading the collection"}
         description={page.collection?.description ?? (page.isLoading ? "Loading the collection description" : "No description")}
         backTo={routes.collections}
+        titleEnd={<CollectionSwitcher currentId={id} />}
       >
         <LinkButton variant="primary" href={routes.chat(id)} icon={<Icon.MessageSquare size={16} />}>
           Open chat
@@ -71,7 +73,7 @@ const CollectionDetails = () => {
 
       <section className="panel panel-column">
         <div className="panel-head">
-          <h2 className="t-section">Documents</h2>
+          <h2 className="t-block">Documents</h2>
           {page.summary && <span className="t-note ml-auto">{page.summary}</span>}
         </div>
         {page.documentsError ? (
@@ -85,7 +87,7 @@ const CollectionDetails = () => {
         ) : rows.length === 0 ? (
           <div className="state">
             <span className="state-icon">
-              <Icon.FileText size={18} />
+              <Icon.FileText size={20} />
             </span>
             <h3 className="t-section">No documents yet</h3>
             <p className="state-text">Upload files or add a web page. Documents are split into passages and indexed automatically.</p>

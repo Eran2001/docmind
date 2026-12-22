@@ -12,7 +12,7 @@ const NavButton = ({ item }: { item: NavItem }) => {
 
   return (
     <Sidebar.MenuButton
-      icon={<item.icon size={16} aria-hidden className={active ? "nav-icon nav-icon-active" : "nav-icon"} />}
+      icon={<item.icon size={20} aria-hidden className={active ? "nav-icon nav-icon-active" : "nav-icon"} />}
       tooltip={item.label}
       href={item.href}
       active={active}

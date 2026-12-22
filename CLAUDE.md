@@ -77,6 +77,12 @@ Inside a page folder imports are relative; anything outside it uses the `@/` ali
 - Style through semantic classes (`t-*` text, `panel`, `badge tone-*`, `data-table`, `state`, `overlay-*`, `stat-strip`, and so on).
   Keep text size, weight, colour and rounding utilities out of JSX. Layout utilities (`flex`, `grid`, `gap`, spacing) are fine.
 - `rem` and `%` only, no `px` for sizes. Colours are CSS variables (`--dm-*`) defined once in sections 1 and 2 (light and dark).
+- Four text sizes, and no others: `--text-sm` (captions, labels, table heads, times), `--text-base` (everything you read or click:
+  rows, nav, inputs, buttons, table cells), `--text-lg` (card and panel titles) and `--text-xl` (page titles, block headings, big
+  figures). They also replace Kumo's own scale, so Kumo components match. Never write a one-off `font-size`.
+- Two icon sizes: `16` beside text, `20` for navigation and feature icons. One row height (`--dm-row`) for every list, menu and
+  sidebar row, and three radii: `--dm-r-row` for rows and fields, `--dm-r-card` for cards and panels, pills for badges.
+- The app is dark first (someone who never chose gets dark) and its sidebar is the slim icon rail until opened.
 - The identity: warm paper canvas, indigo for actions, and highlighter yellow (`--dm-mark`) used **only** for citations and the
   passages they point to. Do not use yellow for anything else.
 - The logo is the indigo tile with a page and one highlighted line. Never give an app its own icon colour.

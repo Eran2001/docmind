@@ -25,7 +25,7 @@ const RunCard = ({ label, value, previous, format, lowerIsBetter, note, isLoadin
         <span className="t-stat">{value === null || isLoading ? "—" : format(value)}</span>
         {delta !== null && !isLoading && (
           <span className={`badge ${tone}`}>
-            {delta >= 0 ? <Icon.ArrowUpRight size={12} /> : <Icon.ArrowDown size={12} />}
+            {delta >= 0 ? <Icon.ArrowUpRight size={16} /> : <Icon.ArrowDown size={16} />}
             {formatSigned(delta)}
           </span>
         )}

@@ -17,7 +17,7 @@ export const ChatEmpty = ({ collectionId, collectionName, readyDocuments, onAsk 
     return (
       <div className="chat-empty">
         <span className="state-icon">
-          <Icon.FileText size={18} />
+          <Icon.FileText size={20} />
         </span>
         <h2 className="t-page">Upload a document to start chatting</h2>
         <p className="state-text">There are no processed documents in {collectionName} yet. Answers are drawn from documents once they finish processing.</p>
@@ -31,7 +31,7 @@ export const ChatEmpty = ({ collectionId, collectionName, readyDocuments, onAsk 
   return (
     <div className="chat-empty">
       <span className="state-icon">
-        <Icon.MessageSquare size={18} />
+        <Icon.MessageSquare size={20} />
       </span>
       <h2 className="t-page">Ask {collectionName}</h2>
       <p className="state-text">
@@ -41,7 +41,7 @@ export const ChatEmpty = ({ collectionId, collectionName, readyDocuments, onAsk 
         {CHAT_SUGGESTIONS.map((question) => (
           <button key={question} type="button" className="suggestion" onClick={() => onAsk(question)}>
             <span>{question}</span>
-            <Icon.ArrowUpRight size={15} aria-hidden />
+            <Icon.ArrowUpRight size={16} aria-hidden />
           </button>
         ))}
       </div>

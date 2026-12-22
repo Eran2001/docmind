@@ -72,11 +72,11 @@ export const Composer = ({ streaming, disabled, placeholder, onSend, onStop }: C
           className="composer-input"
         />
         {streaming ? (
-          <Button type="button" variant="secondary" onClick={onStop} icon={<Icon.Square size={12} fill="currentColor" />}>
+          <Button type="button" variant="secondary" onClick={onStop} icon={<Icon.Square size={16} fill="currentColor" />}>
             Stop
           </Button>
         ) : (
-          <Button type="submit" variant="primary" shape="square" aria-label="Send" disabled={!canSend} icon={<Icon.ArrowUp size={18} />} />
+          <Button type="submit" variant="primary" shape="square" aria-label="Send" disabled={!canSend} icon={<Icon.ArrowUp size={20} />} />
         )}
       </form>
       <p className="t-small text-center">Answers can be wrong. Check the cited source before relying on it.</p>
