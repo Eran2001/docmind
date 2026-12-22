@@ -1,0 +1,21 @@
+# Two addresses. The public site lives on DOMAIN. The app lives on APP_DOMAIN together with the API (/api/v1),
+# so the browser sees one site there: the refresh cookie just works, no CORS.
+{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy site:80
+}
+
+{$APP_DOMAIN} {
+	encode zstd gzip
+
+	# The API, including the chat stream, which must not be buffered.
+	handle /api/v1/* {
+		reverse_proxy api:4000 {
+			flush_interval -1
+		}
+	}
+
+	handle {
+		reverse_proxy app:80
+	}
+}

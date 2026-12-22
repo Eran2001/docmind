@@ -1,12 +1,33 @@
-# Secrets and local notes: never commit
-.env
-.env.prod
-
-# The three service repos live in their own repositories
-docmind-web-service/
-docmind-api-service/
-docmind-ai-service/
-
+node_modules/
+dist/
+.output/
+.tanstack/
+*.tsbuildinfo
 .DS_Store
-.vscode/
 .idea/
+.playwright-mcp/
+playwright-report/
+test-results/
+
+# Environment files. .env.example (and deploy/.env.prod.example) are the only ones committed.
+.env
+.env.*
+!.env.example
+!.env.prod.example
+
+# Python
+.venv/
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Uploaded files from local development
+apps/api/storage/
+
+# End-to-end build and reports (apps/app/e2e)
+.e2e-dist/
+test-results/
+playwright-report/
+apps/api/.e2e-build/
+apps/api/.e2e-storage/

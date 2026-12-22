@@ -1,0 +1,25 @@
+{
+  "name": "docmind-monorepo",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix apps/app install && npm --prefix apps/web install && npm --prefix apps/api install && uv --directory apps/ai sync",
+    "dev": "bash scripts/dev.sh",
+    "dev:app": "npm --prefix apps/app run dev",
+    "dev:web": "npm --prefix apps/web run dev",
+    "dev:api": "bash scripts/run-with-env.sh apps/api npm run start:dev",
+    "dev:worker": "bash scripts/run-with-env.sh apps/api npm run worker:dev",
+    "dev:ai": "bash scripts/run-with-env.sh apps/ai uv run uvicorn docmind_ai.app:create_app --factory --reload",
+    "infra:up": "npm --prefix apps/api run infra:up",
+    "infra:down": "npm --prefix apps/api run infra:down",
+    "db:migrate": "bash scripts/run-with-env.sh apps/api npm run db:migrate",
+    "db:seed": "bash scripts/run-with-env.sh apps/api npm run db:seed",
+    "build": "npm run build:app && npm run build:web",
+    "build:app": "npm --prefix apps/app run build",
+    "build:web": "npm --prefix apps/web run build",
+    "preview:app": "npm --prefix apps/app run preview",
+    "preview:web": "npm --prefix apps/web run preview",
+    "typecheck": "npm --prefix apps/app run typecheck && npm --prefix apps/web run typecheck && npm --prefix apps/api run typecheck",
+    "test": "npm --prefix apps/app test && npm --prefix apps/api test && uv --directory apps/ai run pytest -q",
+    "e2e": "npm --prefix apps/app run e2e"
+  }
+}

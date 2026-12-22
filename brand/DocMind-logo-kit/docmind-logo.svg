@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 32" width="150" height="32" role="img" aria-label="DocMind">
+  <rect width="32" height="32" rx="8" fill="#5B50E6"/>
+  <path d="M10.5 6.5h8.1l4.9 4.9v12.6a2.5 2.5 0 0 1-2.5 2.5H10.5A2.5 2.5 0 0 1 8 24V9a2.5 2.5 0 0 1 2.5-2.5Z" fill="#fff"/>
+  <path d="M18.6 6.5v3.2a1.7 1.7 0 0 0 1.7 1.7h3.2" fill="#D9D6FA"/>
+  <rect x="11" y="12.2" width="6" height="1.8" rx=".9" fill="#B9B4F2"/>
+  <rect x="11" y="15.8" width="10.4" height="3.2" rx="1.2" fill="#FFD84D"/>
+  <rect x="11" y="20.8" width="7.4" height="1.8" rx=".9" fill="#B9B4F2"/>
+  <text x="42" y="23" font-family="Inter, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.4" fill="#17163A">DocMind</text>
+</svg>
