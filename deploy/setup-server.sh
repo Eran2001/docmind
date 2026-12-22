@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run ONCE on a fresh Ubuntu server, as the user that will deploy (not root):
-#   curl -fsSL https://raw.githubusercontent.com/Eran2001/docmind/production/deploy/setup-server.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/Eran2001/docmind-monorepo/production/deploy/setup-server.sh | bash
 set -euo pipefail
 
 if ! command -v docker >/dev/null; then
@@ -11,7 +11,7 @@ fi
 sudo mkdir -p /opt/docmind
 sudo chown "$USER":"$USER" /opt/docmind
 if [ ! -d /opt/docmind/.git ]; then
-  git clone --branch production https://github.com/Eran2001/docmind.git /opt/docmind
+  git clone --branch production https://github.com/Eran2001/docmind-monorepo.git /opt/docmind
 fi
 cd /opt/docmind/deploy
 [ -f .env.prod ] || cp .env.prod.example .env.prod

@@ -82,7 +82,7 @@ Health check: `curl http://localhost:4000/api/v1/health` (locally) or `curl http
 
 ## Git flow (one repo)
 
-The repo is `docmind` (public, account Eran2001). It has `development` (default, push directly) and `production` (protected: PR only, CI must pass).
+The repo is `docmind-monorepo` (public, account Eran2001). It has `development` (default, push directly) and `production` (protected: PR only, CI must pass).
 
 ```bash
 # daily work
@@ -116,7 +116,7 @@ Read this when you are ready to put it on a server. It explains what each piece 
 | `Caddyfile` | `deploy/` | HTTPS and routing: the site on `DOMAIN`; on `APP_DOMAIN`, `/api/v1/*` goes to the API and everything else to the app. |
 | `.env.prod` | ONLY on the server (and your Mac for trials), never in git | All secrets and the public addresses. Compose reads it with `--env-file .env.prod`. |
 | `deploy.sh` | `deploy/`, runs on the server | Updates the repo to `production`, rebuilds, restarts, waits for the health check. |
-| `setup-server.sh` | `deploy/`, run once on a new server | Installs Docker and clones `docmind` to `/opt/docmind`. |
+| `setup-server.sh` | `deploy/`, run once on a new server | Installs Docker and clones `docmind-monorepo` to `/opt/docmind`. |
 | `.github/workflows/ci.yml` | repo root | Tests on every push/PR: API, AI service, app, site, and the end-to-end run. |
 | `.github/workflows/deploy.yml` | repo root | On a merge into `production`: SSH to the server and run `deploy.sh`. |
 
@@ -132,7 +132,7 @@ Read this when you are ready to put it on a server. It explains what each piece 
 ### Layout on the server
 
 ```
-/opt/docmind                      <- the `docmind` repo (production branch)
+/opt/docmind                      <- the `docmind-monorepo` repo (production branch)
 ├── apps/{app,web,api,ai}/
 └── deploy/
     ├── docker-compose.prod.yml, Caddyfile, deploy.sh, ...

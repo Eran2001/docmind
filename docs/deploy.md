@@ -69,7 +69,7 @@ You don't need to buy a domain: use the sslip.io names below.
    `app.docmind.example.com`) to the server's IP. Without one: use the IP with dashes + `.sslip.io` (IP `203.0.113.7` becomes
    `203-0-113-7.sslip.io` for the site and `app.203-0-113-7.sslip.io` for the app). It is free and Caddy gets HTTPS certificates for both.
 3. **Set the server up once** (as your normal user, not root):
-   `curl -fsSL https://raw.githubusercontent.com/Eran2001/docmind/production/deploy/setup-server.sh | bash`
+   `curl -fsSL https://raw.githubusercontent.com/Eran2001/docmind-monorepo/production/deploy/setup-server.sh | bash`
    It installs Docker and clones this repo to `/opt/docmind`. Log out and back in once so the docker group applies.
 4. **Fill in `/opt/docmind/deploy/.env.prod`** (`nano /opt/docmind/deploy/.env.prod`):
    - fresh secrets: `POSTGRES_PASSWORD`, `JWT_SECRET`, `INTERNAL_API_KEY` (`openssl rand -hex 32` each) and `OPENAI_API_KEY`
@@ -97,7 +97,7 @@ work + push on development ──PR──▶ production ──auto──▶ GitH
 **One-time: the deploy key and secrets.**
 1. On your Mac: `ssh-keygen -t ed25519 -f ~/deploy_key -N "" -C docmind-deploy`
 2. Put the PUBLIC key on the server: `ssh-copy-id -i ~/deploy_key.pub <user>@<server>` (or append it to `~/.ssh/authorized_keys` there).
-3. In the repo (Settings → Secrets and variables → Actions) add `DEPLOY_HOST` (server IP or name), `DEPLOY_USER` (the SSH user) and `DEPLOY_SSH_KEY` (the whole PRIVATE key file). Or: `gh secret set DEPLOY_SSH_KEY -R Eran2001/docmind < ~/deploy_key`.
+3. In the repo (Settings → Secrets and variables → Actions) add `DEPLOY_HOST` (server IP or name), `DEPLOY_USER` (the SSH user) and `DEPLOY_SSH_KEY` (the whole PRIVATE key file). Or: `gh secret set DEPLOY_SSH_KEY -R Eran2001/docmind-monorepo < ~/deploy_key`.
 4. Delete the private key from your Mac afterwards (or keep it somewhere safe). Never commit it.
 
 Until `DEPLOY_HOST` exists, the Deploy workflow just prints a notice and succeeds, so merging before the server exists is harmless.
