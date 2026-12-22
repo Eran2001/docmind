@@ -244,44 +244,6 @@
     color: var(--ink-mute);
   }
 
-  .stack {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.75rem;
-    width: 100%;
-    margin-top: 0.5rem;
-  }
-  .stack-node {
-    position: relative;
-    display: grid;
-    gap: 0.125rem;
-    padding: 1.25rem;
-    background: var(--card);
-    border: 0.0625rem solid var(--line);
-    border-radius: var(--radius);
-  }
-  .stack-node b {
-    font-size: 1.0625rem;
-  }
-  .stack-node span {
-    font-size: 0.875rem;
-    color: var(--ink-soft);
-  }
-  .stack-node small {
-    margin-top: 0.5rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    color: var(--ink-mute);
-  }
-  .stack-node + .stack-node::before {
-    content: "→";
-    position: absolute;
-    left: -0.8125rem;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--ink-mute);
-  }
-
   .details {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));

@@ -1,13 +1,4 @@
-import type { Detail, StackNode } from "@/types/content";
-
-export const STACK: StackNode[] = [
-  { name: "App", role: "What you use", tech: "React, Vite, Cloudflare Kumo" },
-  { name: "API", role: "Accounts, data, jobs", tech: "NestJS, Postgres with pgvector, Redis" },
-  { name: "AI service", role: "Reads and answers", tech: "Python, FastAPI" },
-  { name: "Models", role: "Embeddings and answers", tech: "Your choice: local or hosted" },
-];
-
-export const STACK_NOTE = "The browser only talks to the API. The AI service is internal and stateless, and holds no data.";
+import type { Detail } from "@/types/content";
 
 export const DETAILS: Detail[] = [
   { title: "Files it reads", text: "PDF, Word (DOCX and DOC), plain text, Markdown, and web pages by address." },

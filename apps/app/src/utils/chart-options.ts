@@ -9,6 +9,9 @@ import { formatChartDate } from "@/utils/format-date";
 /* Charts draw their text on a canvas, so it is sized here to match the rest of the screen. */
 const AXIS_TEXT = 13;
 
+/** The brand indigo as hex, because a canvas chart can't read the CSS `oklch()` tokens. Keep in step with `--dm-brand` in index.css. */
+const BRAND_LINE = { light: "#5053d8", dark: "#717df7" } as const;
+
 /** Axis labels never use exponents: tiny peaks (a free local model) get as many decimals as needed to tell the ticks apart. */
 const axisDecimals = (peak: number) => {
   if (peak >= 1 || peak === 0) return 0;
@@ -17,7 +20,7 @@ const axisDecimals = (peak: number) => {
 
 /** A line of daily cost with a soft fill under it. Hovering a day shows its cost and requests. */
 export const dailyCostOptions = (days: UsageDailyPoint[], dark: boolean): KumoChartOption => {
-  const color = ChartPalette.categorical(0, dark);
+  const color = dark ? BRAND_LINE.dark : BRAND_LINE.light;
   const text = ChartPalette.text("primary", dark);
   const peak = days.reduce((most, day) => Math.max(most, day.costUsd), 0);
   const decimals = axisDecimals(peak);

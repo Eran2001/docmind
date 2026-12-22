@@ -1,23 +1,20 @@
 import { Eyebrow } from "@/components/shared/eyebrow";
 
-import { DETAILS, STACK, STACK_NOTE } from "@/constant/stack-data";
+import { ARCH_LEAD } from "@/constant/architecture-data";
+import { DETAILS } from "@/constant/stack-data";
+
+import { ArchitectureDiagram } from "./architecture-diagram";
+import { FlowPaths } from "./flow-paths";
 
 export const Stack = () => (
   <section id="stack" className="section" aria-labelledby="stack-title">
-    <Eyebrow>Built with</Eyebrow>
+    <Eyebrow>How it's built</Eyebrow>
     <h2 id="stack-title" className="section-title">
-      Three services, one job each
+      Three services. <em>Two paths.</em>
     </h2>
-    <ol className="stack">
-      {STACK.map((node) => (
-        <li key={node.name} className="stack-node">
-          <b>{node.name}</b>
-          <span>{node.role}</span>
-          <small>{node.tech}</small>
-        </li>
-      ))}
-    </ol>
-    <p className="section-lead">{STACK_NOTE}</p>
+    <p className="section-lead">{ARCH_LEAD}</p>
+    <ArchitectureDiagram />
+    <FlowPaths />
     <div className="details">
       {DETAILS.map((detail) => (
         <article key={detail.title}>
