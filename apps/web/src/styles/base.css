@@ -1,0 +1,57 @@
+@layer base {
+  /* The scrollbar's place is always kept, so nothing moves sideways when it comes and goes. */
+  html {
+    scrollbar-gutter: stable;
+    scroll-padding-top: 4.5rem;
+  }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  p,
+  ol,
+  ul,
+  figure,
+  dl {
+    margin: 0;
+  }
+  ol,
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+  a {
+    color: var(--indigo-deep);
+  }
+  button,
+  input,
+  textarea {
+    font-family: inherit;
+  }
+  :focus-visible {
+    outline: 0.125rem solid var(--indigo);
+    outline-offset: 0.1875rem;
+    border-radius: 0.25rem;
+  }
+  ::selection {
+    background: var(--mark);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

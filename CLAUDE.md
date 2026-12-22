@@ -1,121 +1,110 @@
-# DocMind: deploy guide (follow this when deploying)
+# DocMind: Claude guidelines
 
-Three services, one Docker stack: `docmind-web-service` (Next.js), `docmind-api-service` (NestJS API + worker), `docmind-ai-service` (FastAPI).
-`docker-compose.prod.yml` (repo root) runs them with Postgres (pgvector), Redis and an optional Caddy proxy for HTTPS.
-Each service still runs on its own for development (`./dev.sh` starts everything locally); this file is only about deploying.
+## Repository
 
-## Two separate databases (don't mix them up)
+DocMind lets people ask questions about their own documents and get answers they can verify. It is one monorepo.
 
-| | Dev (`./dev.sh`) | Docker stack (`docker-compose.prod.yml`) |
-|---|---|---|
-| Postgres container | `docmind-postgres` | `docmind-postgres-1` |
-| On your Mac | port 5432 | not published |
-| Data | your real accounts and collections | starts empty |
-| Uploaded files | `docmind-api-service/storage` | Docker volume `docmind_storage` |
+| Folder | What it is |
+| --- | --- |
+| `apps/app` | The product app. React 19 + Vite + TypeScript + Cloudflare Kumo. All the frontend rules below are inside it. |
+| `apps/web` | The public website. React + TanStack Start, prerendered to static HTML. |
+| `apps/api` | NestJS API and worker (Postgres with pgvector, Redis). It has its own `CLAUDE.md`. |
+| `apps/ai` | Python FastAPI service: parsing, embeddings, model calls, judging. It has its own `CLAUDE.md`. |
+| `deploy/` | Docker stack, Caddy config and server scripts. The guide is `docs/deploy.md`. |
+| `brand/` | The logo kit. Each app keeps its own copies in `src/assets/brand/` and `public/`. |
 
-Both want ports 3000 and 4000, so run only one at a time.
+- Each app has its own `package.json` (or `pyproject.toml`) and lock file. No npm workspaces and no Turborepo.
+- Run scripts from the repo root, for example `npm run dev`. The root `package.json` only passes commands down.
+- One root `.env` (git-ignored). Add every new key to `.env.example`. Anything starting with `VITE_` is public.
+- Never put tokens, passwords or keys in source files, and never print them.
+- No `packages/shared` until two apps truly share code.
+- The API and the AI service are not touched by frontend work. The contract (envelopes, cookies, the chat stream) is in
+  `apps/api/README.md`.
 
-## 1. Try it on your machine first
+## Frontend (`apps/app`)
 
-```bash
-cp .env.prod.example .env.prod
-```
+### Stack
 
-Fill in `.env.prod`:
+React 19, Vite, TypeScript, Cloudflare Kumo (`@cloudflare/kumo`, components, no shadcn or Radix), Tailwind v4, Zustand for UI
+state, TanStack Query for server state, TanStack Router (code-based `createRoute`, `lazyRouteComponent`), React Hook Form with
+Zod 4, Axios, lucide-react through `@/components/icons`, ECharts through Kumo's `Chart` (`@/lib/echarts` registers only what is
+drawn), Lenis smooth scroll (`lerp: 0.08`).
 
-```
-POSTGRES_PASSWORD=<openssl rand -hex 32>
-JWT_SECRET=<openssl rand -hex 32>
-INTERNAL_API_KEY=<openssl rand -hex 32>
-OPENAI_API_KEY=<your key>
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-NEXT_PUBLIC_API_URL=http://localhost:4000/api/v1
-WEB_ORIGIN=http://localhost:3000
-TRUST_PROXY=false
-```
+Kumo's component docs are in `node_modules/@cloudflare/kumo/ai/component-registry.md`. It is large: grep it for one component
+rather than reading it.
 
-Optional, chat on your Mac's Ollama instead of OpenAI (embeddings still use the OpenAI key):
-
-```
-LLM_BASE_URL=http://host.docker.internal:11434/v1
-LLM_API_KEY=ollama
-LLM_MODEL=llama3.2
-LLM_FAST_MODEL=llama3.2
-```
-
-Stop `./dev.sh` (Ctrl+C), then:
-
-```bash
-docker compose --env-file .env.prod -f docker-compose.prod.yml up -d --build
-```
-
-Open http://localhost:3000, register a NEW account (the database is empty).
-Stop: `docker compose --env-file .env.prod -f docker-compose.prod.yml down` (add `-v` to wipe its data).
-Always pass `--env-file .env.prod`; without it Compose reads the notes file `docmind/.env` and fails.
-
-## 2. Deploy to a server (one small VPS + HTTPS)
-
-Web and API share ONE address: Caddy (`Caddyfile`) sends `/api/v1` to the API and everything else to the web app.
-So the refresh cookie and CORS just work, and you don't need `app.` / `api.` subdomains or to buy a domain.
-
-1. **Server.** Ubuntu VPS, 2 GB RAM or more (Hetzner, DigitalOcean, Lightsail, about $6-12/mo). In its firewall open ports 22, 80 and 443.
-   Install Docker: `curl -fsSL https://get.docker.com | sh`.
-2. **Address.** With a domain: add an A record to the server's IP. Without one: use the IP with dashes + `.sslip.io`
-   (IP `203.0.113.7` becomes `203-0-113-7.sslip.io`). It is free and Caddy gets an HTTPS certificate for it.
-3. **Set the server up once** (as your normal user, not root):
-   `curl -fsSL https://raw.githubusercontent.com/Eran2001/docmind/production/setup-server.sh | bash`
-   It installs Docker and clones this repo to `/opt/docmind`. Log out and back in once so the docker group applies.
-4. **Fill in `/opt/docmind/.env.prod`** (`nano /opt/docmind/.env.prod`):
-   - fresh secrets: `POSTGRES_PASSWORD`, `JWT_SECRET`, `INTERNAL_API_KEY` (`openssl rand -hex 32` each) and `OPENAI_API_KEY`
-   - `DOMAIN=<address>` (no `https://`)
-   - `NEXT_PUBLIC_SITE_URL=https://<address>`, `NEXT_PUBLIC_API_URL=https://<address>/api/v1`, `WEB_ORIGIN=https://<address>`
-   - `TRUST_PROXY=true` (Caddy sits in front, so rate limits see the real client IP)
-   - Chat models: defaults are OpenAI `gpt-5` / `gpt-5-mini` (costs tokens). The server has no Ollama, so DELETE the `LLM_BASE_URL` / `llama3.2` lines.
-5. **First deploy:** `/opt/docmind/deploy.sh`. It pulls the three service repos (branch `production`), builds, starts everything with HTTPS and waits for the health check. Open `https://<address>`.
-6. **Make yourself admin** (after registering in the app):
-   ```bash
-   docker compose --env-file .env.prod -f docker-compose.prod.yml exec postgres psql -U docmind -d docmind -c "update users set role='admin' where email='you@example.com'"
-   ```
-   Then sign out and back in.
-
-## Branches and automatic deploys
-
-Four public repos on GitHub (account Eran2001): `docmind-web-service`, `docmind-api-service`, `docmind-ai-service` and `docmind` (this one: compose file, Caddyfile, deploy scripts, guides).
-Each has `development` (default, where you work and push directly) and `production` (protected: no direct push, only a PR from `development` with CI green).
+### Folders
 
 ```
-work + push on development ──PR──▶ production ──auto──▶ GitHub Actions "Deploy" ──SSH──▶ /opt/docmind/deploy.sh on the server
+src/
+  components/{icons,partials,shared,ui}   partials = parts of the frame (sidebar, top bar); shared = reused pieces
+  config/      constants, env (Zod-checked), query keys, routes
+  constant/    page data, one file per page
+  hooks/       one hook per file
+  layouts/     app-shell, default-layout, auth-layout
+  lib/         api client, sse, query client, route guards, motion
+  pages/<name>/index.tsx   the only `export default`; sub pages in pages/<name>/pages/<sub>
+  queries/     TanStack Query hooks, one file per resource
+  schemas/     Zod schemas
+  services/    one object per API resource
+  stores/      Zustand stores
+  types/ utils/ router.tsx
+tests/         unit tests (e2e lives in e2e/)
 ```
 
-`deploy.sh` brings all four repos to their `production` branch and rebuilds, so merging in ANY one repo deploys the whole stack. You can also run it by hand on the server, or trigger "Deploy" from a repo's Actions tab.
+A page folder holds `index.tsx`, a `use-<page>.ts` hook for its state, and `components/` for pieces only that page uses.
+Inside a page folder imports are relative; anything outside it uses the `@/` alias.
 
-**One-time: the deploy key and secrets.**
-1. On your Mac: `ssh-keygen -t ed25519 -f ~/deploy_key -N "" -C docmind-deploy`
-2. Put the PUBLIC key on the server: `ssh-copy-id -i ~/deploy_key.pub <user>@<server>` (or append it to `~/.ssh/authorized_keys` there).
-3. In ALL FOUR repos (Settings → Secrets and variables → Actions) add `DEPLOY_HOST` (server IP or name), `DEPLOY_USER` (the SSH user) and `DEPLOY_SSH_KEY` (the whole PRIVATE key file). Or per repo: `gh secret set DEPLOY_SSH_KEY -R Eran2001/<repo> < ~/deploy_key`.
-4. Delete the private key from your Mac afterwards (or keep it somewhere safe). Never commit it.
+### Code rules
 
-Until `DEPLOY_HOST` exists, the Deploy workflow just prints a notice and succeeds, so merging before the server exists is harmless.
+- kebab-case files, PascalCase components, arrow functions everywhere, named exports (page roots are the only default exports).
+- No `any` and no `unknown`. No `useMemo`. Event handlers are named `handle*`.
+- Optional chaining; `??` for strings and `||` for numbers.
+- Components stay under 200 lines and functions under 50. Split before you pass them.
+- Dialogs are modals, never drawers (`Modal`, `FormDialog`, `ConfirmDialog` with `useOverlay`). On a narrow screen a side
+  panel becomes a modal.
+- Toasts go through `Notification` from `@/components/ui/custom-toast`, and every message a person reads goes through
+  `friendlyMessage` or `getErrorMessage`: plain words, no codes, no stack text.
+- Loading is the real page shimmering: `PageShell` with `isLoading`, placeholder rows with real shapes, `data-value` on values.
+  Never a lone spinner in the middle of a page.
+- Status badges carry a dot.
+- Keep a hook's server state in TanStack Query and UI state in Zustand. Do not copy server data into a store.
 
-## Day-to-day on the server
+### Style
 
-- Update: `git pull`, then the same `up -d --build` command.
-- Logs: `docker compose --env-file .env.prod -f docker-compose.prod.yml logs -f api worker ai`.
-- Health: `curl https://<address>/api/v1/health` shows db / redis / ai as `up`.
-- Uploads stuck in Queued: check the worker and AI logs.
-- Changing any `NEXT_PUBLIC_*` value means rebuilding the web image (`up -d --build`): they are baked into the bundle.
-- Backups: the database is in volume `docmind_pgdata`, uploaded files in `docmind_storage`. Back up both, for example
-  `docker run --rm -v docmind_pgdata:/d -v "$PWD":/b alpine tar czf /b/pgdata.tgz -C /d .` (same for `docmind_storage`).
-- Old `.doc` files need LibreOffice in the AI image: set `WITH_LIBREOFFICE=true` in `.env.prod` and rebuild (adds ~500 MB).
+- One `src/index.css`, in numbered sections. Its first line is `@layer properties, theme, base, components, utilities;`, and the
+  order matters, so do not reorder it.
+- Style through semantic classes (`t-*` text, `panel`, `badge tone-*`, `data-table`, `state`, `overlay-*`, `stat-strip`, and so on).
+  Keep text size, weight, colour and rounding utilities out of JSX. Layout utilities (`flex`, `grid`, `gap`, spacing) are fine.
+- `rem` and `%` only, no `px` for sizes. Colours are CSS variables (`--dm-*`) defined once in sections 1 and 2 (light and dark).
+- The identity: warm paper canvas, indigo for actions, and highlighter yellow (`--dm-mark`) used **only** for citations and the
+  passages they point to. Do not use yellow for anything else.
+- The logo is the indigo tile with a page and one highlighted line. Never give an app its own icon colour.
+- Every app keeps the scrollbar's place (`html { scrollbar-gutter: stable; }`).
+- Smooth scrolling is Lenis from `src/lib/smooth-scroll.ts`. Never add CSS `scroll-behavior: smooth`. Anything with its own
+  scroll needs `data-lenis-prevent` (or `allowNestedScroll`). People who ask for reduced motion keep normal scrolling.
+- Call `useScrollOnTop` once at the root, and do not turn on the router's scroll restoration.
 
-## Rules
+## Public site (`apps/web`)
 
-- Never commit `.env.prod` (it is in `.gitignore`) and never paste its contents anywhere.
-- Only Caddy (80/443) is public. Web and API ports are bound to localhost, and Postgres, Redis and the AI service are not published at all.
-- The AI service is internal: it is only reachable from the API with the `X-Internal-Key` header.
-- `INTERNAL_API_KEY` is shared by the API and the AI service; both get it from the same `.env.prod`, so they always match.
+- Routes are thin (`src/routes/`), pages live in `src/pages/`, and `routeTree.gen.ts` is generated by Vite.
+- Its CSS is split into `src/styles/*.css`, one file per section, imported by `src/index.css`. Colours only in `styles/tokens.css`.
+  Narrow layouts go in `styles/responsive.css`.
+- Tailwind's preflight is left out on purpose. Adding it changes the layout.
+- Type: Newsreader for headlines and passages, Inter for the rest, both from `@fontsource` (no requests to a font host).
+- It makes no API calls. Every button opens the app at `VITE_APP_URL`.
+- **It must not describe a planned feature as working.** Current gaps (stated on the site): no OCR for scanned PDFs, no team sharing,
+  upload only (no Drive, Notion or Slack import).
+- The eval scores shown on the site are labelled as an example. Keep them labelled.
 
-## Not verified yet
+## Checking your work
 
-- The Docker stack was checked with health checks and a page load on a Mac; a full upload + chat through it was not clicked through.
-- The Caddy proxy config is valid but has not been run against a real certificate on a real server.
+- `npm run typecheck`, `npm test`, and for anything touching a flow `npm run e2e`.
+- The site's build prerenders every page and fails on a broken one, so `npm run build:web` is part of checking it.
+- Run the dev server and look at the page in a browser before calling frontend work done. Typechecks do not show layout.
+- Build commands are fine here (unlike the Ledger repo, which forbids them), because the deploy depends on both builds.
+
+## Git
+
+- Work on `development`. `production` is protected and deploys, so it only takes a PR with CI green.
+- Commits end with the attribution line the tooling gives. Never commit `.env`, `.env.prod` or any key.

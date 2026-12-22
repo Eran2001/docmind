@@ -1,0 +1,299 @@
+@layer components {
+  .section {
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: clamp(3.5rem, 8vw, 6.5rem) var(--gutter);
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+  .section-narrow {
+    max-width: 52rem;
+  }
+  .section-title {
+    max-width: 22ch;
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: clamp(2rem, 4.4vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--indigo-deep);
+  }
+  .section-lead {
+    max-width: 40rem;
+    color: var(--ink-soft);
+    font-size: 1.0625rem;
+    text-wrap: pretty;
+  }
+  .section-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(2rem, 6vw, 5rem);
+  }
+  .section-split > div:first-child {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+  }
+
+  /* The problem: one large statement. */
+  .problem {
+    justify-items: center;
+    text-align: center;
+    background: var(--night);
+    max-width: none;
+    color: oklch(96% 0.005 90);
+  }
+  .problem-title {
+    max-width: 24ch;
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: clamp(2.25rem, 5.4vw, 4.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  .problem .mark {
+    color: oklch(20% 0.03 280);
+  }
+  .problem-notes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem 3rem;
+    max-width: 52rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: oklch(72% 0.02 280);
+  }
+  .problem-notes p {
+    max-width: 22rem;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    width: 100%;
+    margin-top: 1rem;
+  }
+  .step {
+    display: grid;
+    align-content: start;
+    gap: 0.625rem;
+    padding: 1.5rem;
+    background: var(--card);
+    border: 0.0625rem solid var(--line);
+    border-radius: var(--radius);
+  }
+  .step-number {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--indigo-deep);
+  }
+  .step h3,
+  .details h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .step p,
+  .details p {
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .cases {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+  .case {
+    display: grid;
+    gap: 0.625rem;
+    padding: 1.5rem;
+    background: var(--card);
+    border: 0.0625rem solid var(--line);
+    border-radius: var(--radius);
+  }
+  .case-kind {
+    justify-self: start;
+    padding: 0.125rem 0.625rem;
+    border-radius: 999px;
+    background: var(--indigo-soft);
+    color: var(--indigo-deep);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .case-query {
+    font-size: 1.0625rem;
+    font-weight: 560;
+  }
+  .case-from,
+  .case-text {
+    font-size: 0.8125rem;
+    color: var(--ink-mute);
+  }
+
+  .honest {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    padding: 1.5rem;
+    background: var(--paper-deep);
+    border-radius: var(--radius);
+  }
+
+  .points {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .points li {
+    position: relative;
+    padding-left: 1.5rem;
+    color: var(--ink-soft);
+  }
+  .points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5625rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--mark);
+    box-shadow: 0 0 0 0.0625rem var(--line);
+  }
+
+  .eval-card {
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .eval-card figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .tag {
+    padding: 0.125rem 0.625rem;
+    border-radius: 999px;
+    background: var(--paper-deep);
+    font-size: 0.75rem;
+    color: var(--ink-mute);
+  }
+  .scores {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .score {
+    display: grid;
+    gap: 0.125rem;
+    padding: 0.75rem 1rem;
+    border: 0.0625rem solid var(--line);
+    border-radius: 0.75rem;
+  }
+  .score span {
+    font-size: 0.75rem;
+    color: var(--ink-mute);
+  }
+  .score b {
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .delta {
+    justify-self: start;
+    font-size: 0.75rem;
+    font-style: normal;
+    color: var(--ink-mute);
+  }
+  .delta-up {
+    color: var(--ok);
+  }
+  .eval-row {
+    display: grid;
+    gap: 0.375rem;
+    padding-top: 1rem;
+    border-top: 0.0625rem solid var(--line);
+    font-size: 0.875rem;
+  }
+  .eval-q {
+    font-weight: 600;
+  }
+  .eval-label {
+    display: inline-block;
+    min-width: 5rem;
+    font-size: 0.75rem;
+    color: var(--ink-mute);
+  }
+  .eval-judge {
+    font-size: 0.8125rem;
+    color: var(--ink-mute);
+  }
+
+  .stack {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+  .stack-node {
+    position: relative;
+    display: grid;
+    gap: 0.125rem;
+    padding: 1.25rem;
+    background: var(--card);
+    border: 0.0625rem solid var(--line);
+    border-radius: var(--radius);
+  }
+  .stack-node b {
+    font-size: 1.0625rem;
+  }
+  .stack-node span {
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+  .stack-node small {
+    margin-top: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-mute);
+  }
+  .stack-node + .stack-node::before {
+    content: "→";
+    position: absolute;
+    left: -0.8125rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-mute);
+  }
+
+  .details {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    width: 100%;
+    margin-top: 1.5rem;
+    padding-top: 2rem;
+    border-top: 0.0625rem solid var(--line);
+  }
+  .details article {
+    display: grid;
+    align-content: start;
+    gap: 0.375rem;
+  }
+}

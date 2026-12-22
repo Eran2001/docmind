@@ -1,7 +1,7 @@
 # DocMind AI Service
 
 The AI engine of **DocMind**, an app where you upload your own documents and chat with them, getting answers that cite the exact
-page they came from. The product story and the full picture are in `../docmind-web-service/README.md`; this README covers the AI service.
+page they came from. The product story and the full picture are in `../../README.md`; this README covers the AI service.
 
 > **Status: building.** Done: the FastAPI skeleton (env validation, `X-Internal-Key`, JSON logs, `GET /health`), the model layer
 > (`core/llm.py` and `core/embeddings.py`: retries, timeouts, usage), and the document pipeline pieces (`core/parsing.py` for
@@ -87,9 +87,9 @@ Local chat model: `ollama serve` running with `llama3.2` pulled.
 ## Where it fits
 
 ```
-web (Next.js) ──► API (NestJS) ──X-Internal-Key──► AI service (this)  ──► Ollama / OpenAI
+app (React) ──► API (NestJS) ──X-Internal-Key──► AI service (this)  ──► Ollama / OpenAI
                      │
                      └─ Postgres + Redis (the AI service never touches these)
 ```
 
-Spec: `../docmind-web-service/01-docmind-rag-platform.md`, sections 7 (AI details) and 9 (this service's API).
+Spec: `../../docs/spec.md`, sections 7 (AI details) and 9 (this service's API).

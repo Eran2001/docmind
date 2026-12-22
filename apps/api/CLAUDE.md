@@ -2,7 +2,7 @@
 
 # DocMind API — Rules
 
-Backend API and orchestration layer: **NestJS (Fastify adapter) + TypeScript strict**. Contract: `../docmind-web-service/01-docmind-rag-platform.md`
+Backend API and orchestration layer: **NestJS (Fastify adapter) + TypeScript strict**. Contract: `../../docs/spec.md`
 (spec Sections 5–9, 11). The spec's Fastify plugins map to Nest equivalents below. If something is in neither the spec nor the code, ASK before inventing it.
 
 ## Hard rules
@@ -28,7 +28,7 @@ Drizzle ORM + drizzle-kit on `pg` · Postgres 16 + pgvector · zod 3 (own `ZodVa
 ## Layout
 
 ```
-docmind-api-service/
+apps/api/
 ├── src/
 │   ├── main.ts                 API entry (Fastify adapter, helmet, cookies, CORS = WEB_ORIGIN, global prefix /api/v1)
 │   ├── worker.ts               BullMQ worker entry (same codebase, separate process)

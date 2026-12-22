@@ -2,7 +2,7 @@
 
 The backend of **DocMind**, an app where you upload your own documents and chat with them, getting answers that cite the exact
 page they came from (retrieval-augmented generation, "RAG"). The product story and the full picture are in
-`../docmind-web-service/README.md`; this README covers the API.
+`../../README.md`; this README covers the API.
 
 **What this service does:** it owns the users, the data and the rules. The web app talks only to it. It is a NestJS (Fastify) server that
 
@@ -13,11 +13,11 @@ page they came from (retrieval-augmented generation, "RAG"). The product story a
   and turns the `[n]` markers into citations,
 - tracks tokens and cost, and runs the eval sets.
 
-It is the **only** service that touches Postgres and Redis. The Python AI service (`../docmind-ai-service`) is internal and stateless;
+It is the **only** service that touches Postgres and Redis. The Python AI service (`../ai`) is internal and stateless;
 it does the model work when this service asks.
 
 ```
-web (Next.js) ──HTTPS/SSE──► API (this) ──internal HTTP──► AI service (FastAPI)
+app (React) ──HTTPS/SSE──► API (this) ──internal HTTP──► AI service (FastAPI)
                                │    │
                                ▼    ▼
                           Postgres  Redis

@@ -8,6 +8,6 @@ coverage
 .DS_Store
 .test-storage
 
-# end-to-end test build and files (see docmind-web-service/e2e)
+# end-to-end test build and files (see apps/app/e2e)
 .e2e-build
 .e2e-storage

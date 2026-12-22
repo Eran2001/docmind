@@ -1,0 +1,7 @@
+# Serves the built app. Any address that is not a file opens index.html, and the router takes it from there.
+:80 {
+	encode zstd gzip
+	root * /srv
+	try_files {path} /index.html
+	file_server
+}

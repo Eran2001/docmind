@@ -1,0 +1,41 @@
+@layer components {
+  .faq {
+    width: 100%;
+    margin-top: 0.5rem;
+    border-top: 0.0625rem solid var(--line);
+  }
+  .faq details {
+    border-bottom: 0.0625rem solid var(--line);
+  }
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    font-size: 1.0625rem;
+    font-weight: 560;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary::after {
+    content: "+";
+    flex: none;
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--ink-mute);
+    transition: transform 0.25s;
+  }
+  .faq details[open] summary::after {
+    transform: rotate(45deg);
+  }
+  .faq details p {
+    max-width: 42rem;
+    padding-bottom: 1.25rem;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+}

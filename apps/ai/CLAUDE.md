@@ -1,6 +1,6 @@
 # DocMind AI Service — Rules
 
-Python FastAPI service that owns everything AI: parsing, chunking, embedding, LLM calls, judging. Contract: `../docmind-web-service/01-docmind-rag-platform.md`
+Python FastAPI service that owns everything AI: parsing, chunking, embedding, LLM calls, judging. Contract: `../../docs/spec.md`
 (spec Sections 7 and 9). If something is in neither the spec nor the code, ASK before inventing it.
 
 ## Hard rules

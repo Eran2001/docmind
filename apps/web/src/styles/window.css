@@ -1,0 +1,97 @@
+@layer components {
+  /* The product, drawn with markup. */
+  .window {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .window-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.4375rem;
+    height: 2.75rem;
+    padding: 0 1rem;
+    background: var(--paper-deep);
+    border-bottom: 0.0625rem solid var(--line);
+  }
+  .window-bar span {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background: var(--line);
+  }
+  .window-bar b {
+    margin-left: 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .window-body {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr) 17rem;
+    min-height: 19rem;
+  }
+  .window-files,
+  .window-source {
+    padding: 1.25rem 1rem;
+    background: var(--paper);
+  }
+  .window-files {
+    border-right: 0.0625rem solid var(--line);
+  }
+  .window-source {
+    border-left: 0.0625rem solid var(--line);
+  }
+  .window-files h3,
+  .window-source h3 {
+    margin-bottom: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .window-files p {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3125rem 0;
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dot-ok {
+    flex: none;
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-radius: 50%;
+    background: var(--ok);
+  }
+  .window-chat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    padding: 1.25rem;
+    text-align: left;
+  }
+  .window-input {
+    margin-top: auto;
+    padding: 0.75rem 1rem;
+    border: 0.0625rem solid var(--line);
+    border-radius: 999px;
+    font-size: 0.875rem;
+    color: var(--ink-mute);
+  }
+  .source-name {
+    margin-bottom: 0.625rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .window-source .passage {
+    font-size: 0.9375rem;
+    text-align: left;
+  }
+}

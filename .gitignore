@@ -24,3 +24,10 @@ __pycache__/
 
 # Uploaded files from local development
 apps/api/storage/
+
+# End-to-end build and reports (apps/app/e2e)
+.e2e-dist/
+test-results/
+playwright-report/
+apps/api/.e2e-build/
+apps/api/.e2e-storage/

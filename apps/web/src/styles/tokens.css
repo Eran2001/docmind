@@ -1,0 +1,27 @@
+@layer base {
+  :root {
+    /* A well-kept page: warm paper, ink, one indigo for actions, and a highlighter that marks only what was cited. */
+    --paper: oklch(98.4% 0.005 90);
+    --paper-deep: oklch(95.6% 0.007 90);
+    --card: oklch(100% 0 0);
+    --ink: oklch(22% 0.03 280);
+    --ink-soft: oklch(40% 0.025 280);
+    --ink-mute: oklch(52% 0.02 280);
+    --line: oklch(22% 0.02 280 / 0.12);
+    --indigo: oklch(52% 0.2 276);
+    --indigo-deep: oklch(44% 0.2 276);
+    --indigo-soft: oklch(95% 0.03 276);
+    --mark: oklch(92.5% 0.15 95);
+    --night: oklch(14% 0.02 280);
+    --ok: oklch(43.2% 0.095 166.9);
+
+    --font-sans: "Inter Variable", system-ui, sans-serif;
+    --font-serif: "Newsreader Variable", Georgia, serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+    --page-width: 72rem;
+    --gutter: clamp(1.25rem, 5vw, 3rem);
+    --radius: 1rem;
+    --shadow: 0 0 0 0.0625rem var(--line), 0 1.5rem 3rem -1.25rem oklch(22% 0.05 280 / 0.28);
+  }
+}
