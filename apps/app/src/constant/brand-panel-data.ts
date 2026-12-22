@@ -5,7 +5,7 @@ export const BRAND_QUOTE = {
 
 export const BRAND_EXAMPLE = {
   question: "How many PTO days do new hires get?",
-  answerBefore: "New hires get 20 days of paid time off a year, added to their balance month by month.",
+  answerBefore: "New hires get 25 days of paid time off a year, added to their balance month by month.",
   marker: "1",
   source: "Employee handbook · page 12",
 };
