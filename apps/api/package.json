@@ -22,8 +22,8 @@
     "db:seed": "nest start --entryFile seed",
     "db:seed:bench": "SEED_BENCH=1 nest start --entryFile seed",
     "db:studio": "drizzle-kit studio",
-    "infra:up": "docker compose up -d --wait",
-    "infra:down": "docker compose down"
+    "infra:up": "docker compose --env-file ../../.env up -d --wait",
+    "infra:down": "docker compose --env-file ../../.env down"
   },
   "dependencies": {
     "@fastify/cookie": "^11.0.0",

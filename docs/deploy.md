@@ -9,7 +9,7 @@ Run every command below from the `deploy/` folder.
 
 | | Dev (`npm run dev`) | Docker stack (`docker-compose.prod.yml`) |
 |---|---|---|
-| Postgres container | `docmind-postgres` | `docmind-postgres-1` |
+| Postgres container | `docmind-dev-postgres` | `docmind-postgres-1` |
 | On your Mac | port 5432 | not published |
 | Data | your real accounts and collections | starts empty |
 | Uploaded files | `apps/api/storage` | Docker volume `docmind_storage` |

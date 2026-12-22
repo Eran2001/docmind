@@ -12,7 +12,8 @@ Install once: `npm run install:all`, then `cp .env.example .env` and fill it in 
 npm run dev
 ```
 
-Starts Postgres + Redis (Docker), the AI service, the API, the worker, the app and the public site. Ctrl+C stops all of them.
+Starts Postgres + Redis (Docker), creates the tables and sample data, then starts the AI service, the API, the worker, the app and the public site. It installs the apps' packages on the first run. Ctrl+C stops the services (Postgres and Redis keep running: `npm run infra:down` stops them).
+If your machine already uses port 5432 or 6379, set `POSTGRES_PORT` / `REDIS_PORT` and the two URLs in `.env`.
 App: http://localhost:5180 · Site: http://localhost:5181 · API: http://localhost:4000 · AI: http://localhost:8000 (internal).
 
 ### Or one by one (one terminal each)

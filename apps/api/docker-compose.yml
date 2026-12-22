@@ -1,14 +1,15 @@
 # Local dev infrastructure. The API and worker run on the host (npm run start:dev).
+name: docmind-dev
 services:
   postgres:
     image: pgvector/pgvector:pg16
-    container_name: docmind-postgres
+    container_name: docmind-dev-postgres
     environment:
       POSTGRES_USER: docmind
       POSTGRES_PASSWORD: docmind
       POSTGRES_DB: docmind
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - docmind-pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -19,9 +20,9 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: docmind-redis
+    container_name: docmind-dev-redis
     ports:
-      - "6379:6379"
+      - "${REDIS_PORT:-6379}:6379"
     volumes:
       - docmind-redisdata:/data
     healthcheck:

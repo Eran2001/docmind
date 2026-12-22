@@ -70,8 +70,7 @@ You need Node 22+, Docker, and [uv](https://docs.astral.sh/uv/) for Python. For 
 npm run install:all          # installs every app
 cp .env.example .env         # set JWT_SECRET and INTERNAL_API_KEY (openssl rand -hex 32), and the model settings
 
-npm run dev                  # Postgres + Redis, AI service, API, worker, app and site
-npm run db:migrate && npm run db:seed    # in another terminal, once: tables and the sample data used by "Try the demo"
+npm run dev                  # Postgres + Redis, tables and sample data, AI service, API, worker, app and site
 ```
 
 Open http://localhost:5180 for the app and http://localhost:5181 for the public site. The API is on `:4000` and the AI service
