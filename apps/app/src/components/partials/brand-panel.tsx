@@ -1,43 +1,19 @@
-import * as Icon from "@/components/icons";
-
-import { BRAND_EXAMPLE, BRAND_POINTS, BRAND_QUOTE } from "@/constant/brand-panel-data";
-
-const POINT_ICONS = {
-  BookOpenText: Icon.BookOpenText,
-  Quote: Icon.Quote,
-  ShieldCheck: Icon.ShieldCheck,
-};
-
-/** The picture beside the sign-in forms: a question, and an answer that points to its page. */
+/** The picture beside the sign-in forms: a page from a handbook, with the sentence that answers the question highlighted. */
 export const BrandPanel = () => (
-  <aside className="brand-panel" aria-hidden="true">
-    <h2 className="brand-quote">
-      {BRAND_QUOTE.before} <mark>{BRAND_QUOTE.mark}</mark>
-    </h2>
-    <div className="brand-card">
-      <div className="brand-card-ask">
-        <Icon.MessageSquare size={16} />
-        <span>{BRAND_EXAMPLE.question}</span>
-      </div>
-      <p className="brand-card-answer">
-        {BRAND_EXAMPLE.answerBefore}
-        <span className="brand-cite">{BRAND_EXAMPLE.marker}</span>
+  <aside className="auth-art" aria-hidden="true">
+    <div className="auth-sheet" />
+    <div className="auth-sheet" />
+    <div className="auth-sheet">
+      <p className="auth-sheet-file">Employee handbook · Page 12</p>
+      <p className="auth-sheet-text">
+        Time off. <span className="hl hl-sweep">Every new hire receives 25 days of paid time off per year, accrued monthly</span>, and may carry over to 5 unused days.
       </p>
-      <div className="brand-source">
-        <Icon.FileText size={16} />
-        <span>{BRAND_EXAMPLE.source}</span>
+      <div className="pg-lines">
+        <i className="paper-bar" style={{ width: "96%" }} />
+        <i className="paper-bar" />
+        <i className="paper-bar" style={{ width: "62%" }} />
       </div>
     </div>
-    <ul className="brand-points">
-      {BRAND_POINTS.map((point) => {
-        const PointIcon = POINT_ICONS[point.icon];
-        return (
-          <li key={point.text}>
-            <PointIcon size={16} />
-            {point.text}
-          </li>
-        );
-      })}
-    </ul>
+    <p className="auth-tagline">Ask your documents. Check every answer.</p>
   </aside>
 );

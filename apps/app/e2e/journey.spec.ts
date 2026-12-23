@@ -15,25 +15,25 @@ test("register, create a collection, upload a document, ask a question and open 
   await page.getByRole("button", { name: "Create account" }).click();
   await expect(page).toHaveURL(/\/collections$/);
 
-  // Create a collection and open it
+  // Create a collection
   await page.getByRole("button", { name: "New collection" }).first().click();
   await page.getByLabel("Name").fill("Handbook");
   await page.getByRole("button", { name: "Create collection" }).click();
-  await page.getByText("Handbook", { exact: true }).first().click();
-  await expect(page).toHaveURL(/\/collections\/[^/]+$/);
+  // The new collection is selected, and its documents panel opens beside the folders
+  await expect(page.getByRole("region", { name: "Handbook documents" })).toBeVisible();
 
   // Upload the fixture and wait for the worker to index it
   await page.locator('input[type="file"]').setInputFiles(fixture);
-  await expect(page.getByText("handbook.md")).toBeVisible();
+  await expect(page.getByRole("table").getByText("handbook.md")).toBeVisible();
   await expect(page.getByText("Ready", { exact: true })).toBeVisible({ timeout: 60_000 });
 
   // Ask a question: the answer streams in with a citation
-  await page.getByRole("link", { name: "Open chat" }).click();
+  await page.getByRole("link", { name: "Ask this collection" }).click();
   await expect(page).toHaveURL(/\/chat/);
-  await page.getByLabel("Message").fill("How many days of paid time off do employees get?");
+  await page.getByLabel("Ask a question").fill("How many days of paid time off do employees get?");
   await page.keyboard.press("Enter");
   await expect(page.getByText(/25 days of paid time off/).first()).toBeVisible();
-  const citation = page.getByRole("button", { name: "Open source 1" });
+  const citation = page.getByRole("button", { name: /Source 1/ });
   await expect(citation).toBeVisible();
 
   // Clicking the citation opens the source passage

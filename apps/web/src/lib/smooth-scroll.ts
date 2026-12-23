@@ -3,7 +3,7 @@ import Lenis from "lenis";
 import { prefersReducedMotion } from "@/utils/prefers-reduced-motion";
 
 /* Settings from the Scroll Animation Playbook. The offset keeps targets clear of the fixed bar. */
-const ANCHOR_SCROLL = { offset: -72, duration: 1.6 };
+const ANCHOR_SCROLL = { offset: 0, duration: 1.6 };
 
 let lenis: Lenis | null = null;
 

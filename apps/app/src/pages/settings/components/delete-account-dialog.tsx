@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Input } from "@cloudflare/kumo";
+import { Input } from "@/components/ui/field";
 
 import { FormDialog } from "@/components/shared/form-dialog";
 

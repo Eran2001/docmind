@@ -1,5 +1,1 @@
-export const UserMessage = ({ text }: { text: string }) => (
-  <div className="message-user">
-    <div className="message-user-bubble">{text}</div>
-  </div>
-);
+export const UserMessage = ({ text }: { text: string }) => <h2 className="message-user">{text}</h2>;

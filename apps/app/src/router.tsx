@@ -15,7 +15,7 @@ const Demo = lazyRouteComponent(() => import("./pages/auth/demo"));
 
 /* DEFAULT */
 const Collections = lazyRouteComponent(() => import("./pages/collections"));
-const CollectionDetails = lazyRouteComponent(() => import("./pages/collections/pages/collection-details"));
+const CollectionDetails = lazyRouteComponent(() => import("./pages/collections"));
 const CollectionChat = lazyRouteComponent(() => import("./pages/collections/pages/collection-chat"));
 const Evals = lazyRouteComponent(() => import("./pages/evals"));
 const EvalDetails = lazyRouteComponent(() => import("./pages/evals/pages/eval-details"));

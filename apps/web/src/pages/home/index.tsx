@@ -1,32 +1,30 @@
 import { SiteFooter } from "@/components/partials/site-footer";
-import { SiteHeader } from "@/components/partials/site-header";
 
+import { Built } from "./components/built";
 import { Citations } from "./components/citations";
 import { Evals } from "./components/evals";
 import { Faq } from "./components/faq";
 import { FinalCta } from "./components/final-cta";
 import { Hero } from "./components/hero";
-import { HowDemo } from "./components/how-demo";
-import { HybridSearch } from "./components/hybrid-search";
-import { Problem } from "./components/problem";
-import { Stack } from "./components/stack";
+import { HowItWorks } from "./components/how-it-works";
+import { Search } from "./components/search";
+import { Statement } from "./components/statement";
 
 const Home = () => (
-  <>
-    <SiteHeader />
+  <div className="site">
+    <Hero />
     <main>
-      <Hero />
-      <Problem />
-      <HowDemo />
-      <HybridSearch />
+      <Statement />
+      <HowItWorks />
+      <Search />
       <Citations />
       <Evals />
-      <Stack />
+      <Built />
       <Faq />
       <FinalCta />
     </main>
     <SiteFooter />
-  </>
+  </div>
 );
 
 export default Home;

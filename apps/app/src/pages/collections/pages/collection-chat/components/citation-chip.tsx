@@ -5,9 +5,16 @@ interface CitationChipProps {
   onClick?: () => void;
 }
 
-/** The number after a claim. Marked in highlighter yellow, like the passage it points to. */
+/** The number after a claim. Marked in highlighter yellow, like the passage it points to. The open one gets a ring and the thread starts from it. */
 export const CitationChip = ({ marker, active, disabled, onClick }: CitationChipProps) => (
-  <button type="button" className="cite-chip" data-active={active || undefined} onClick={onClick} disabled={disabled} aria-label={`Open source ${marker}`}>
+  <button
+    type="button"
+    className={active ? "chip chip-on" : "chip"}
+    data-thread={active ? "from" : undefined}
+    onClick={onClick}
+    disabled={disabled}
+    aria-label={active ? `Source ${marker}, open` : `Open source ${marker}`}
+  >
     {marker}
   </button>
 );

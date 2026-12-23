@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button } from "@cloudflare/kumo";
+import { Button } from "@/components/ui/button";
 
 import { PasswordInput } from "@/components/shared/password-input";
 import { Notification } from "@/components/ui/custom-toast";
@@ -41,7 +41,7 @@ export const PasswordForm = () => {
   );
 
   return (
-    <form onSubmit={handleSave} noValidate className="grid gap-4">
+    <form onSubmit={handleSave} noValidate className="set-form">
       <PasswordInput
         id="current-password"
         label="Current password"
@@ -52,7 +52,7 @@ export const PasswordForm = () => {
         onToggle={toggle}
         {...register("currentPassword")}
       />
-      <div className="form-grid form-grid-two">
+      <div className="set-grid">
         <PasswordInput
           id="new-password"
           label="New password"
@@ -74,8 +74,8 @@ export const PasswordForm = () => {
           {...register("confirmPassword")}
         />
       </div>
-      <div className="row justify-between">
-        <span className="t-note">At least 8 characters.</span>
+      <div className="set-actions">
+        <span className="t-sub">At least 8 characters.</span>
         <Button type="submit" variant="primary" disabled={isIncomplete} loading={change.isPending}>
           Update password
         </Button>

@@ -6,13 +6,14 @@ import { Notification } from "@/components/ui/custom-toast";
 import { routes } from "@/config/routes";
 import { useLeaveDemo } from "@/hooks/use-leave-demo";
 import { getErrorMessage } from "@/lib/api/errors";
-import { useDeleteAccount, useMe } from "@/queries/auth-queries";
+import { useDeleteAccount, useLogout, useMe } from "@/queries/auth-queries";
 
 export const useSettingsPage = () => {
   const navigate = useNavigate();
   const me = useMe();
   const leaveDemo = useLeaveDemo();
   const remove = useDeleteAccount();
+  const logout = useLogout();
   const [isDeleting, setDeleting] = useState(false);
 
   const handleDelete = () =>
@@ -20,6 +21,9 @@ export const useSettingsPage = () => {
       onSuccess: () => navigate({ to: routes.login, search: {}, replace: true }),
       onError: (error) => Notification.error(getErrorMessage(error)),
     });
+
+  const handleSignOut = () =>
+    logout.mutate(undefined, { onSettled: () => navigate({ to: routes.login, search: {}, replace: true }) });
 
   return {
     user: me.data,
@@ -29,6 +33,8 @@ export const useSettingsPage = () => {
     setDeleting,
     isRemoving: remove.isPending,
     handleDelete,
+    handleSignOut,
+    isLeaving: logout.isPending,
     handleCreateAccount: () => leaveDemo("register"),
   };
 };

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button } from "@cloudflare/kumo";
+import { Button } from "@/components/ui/button";
 
 import type { EvalQuestion } from "@/types";
 

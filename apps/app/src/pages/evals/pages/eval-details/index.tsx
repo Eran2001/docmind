@@ -1,17 +1,17 @@
 import { useParams } from "@tanstack/react-router";
-import { Button, LinkButton, Tabs } from "@cloudflare/kumo";
+import { Button, LinkButton } from "@/components/ui/button";
+import { Tabs } from "@/components/ui/tabs";
 
 import * as Icon from "@/components/icons";
 import { EmptyList } from "@/components/shared/empty-list";
 import { PageHeader, PageShell } from "@/components/shared/page-shell";
 
 import { routes } from "@/config/routes";
-import { formatDateTime, formatDuration } from "@/utils/format-date";
 
 import { HistoryTab } from "./components/history-tab";
 import { QuestionsTab } from "./components/questions-tab";
 import { ResultsTab } from "./components/results-tab";
-import { RunCards } from "./components/run-cards";
+import { RunSummary } from "./components/run-summary";
 import { useEvalDetails, type EvalTab } from "./use-eval-details";
 
 const EvalDetails = () => {
@@ -21,7 +21,7 @@ const EvalDetails = () => {
 
   if (page.isMissing) {
     return (
-      <PageShell crumbs={[{ label: "Evals", to: routes.evals }, { label: "Not found" }]} isLoading={false}>
+      <PageShell isLoading={false}>
         <EmptyList title="Eval set not found" description={page.errorMessage || "It may have been deleted."} icon={<Icon.FlaskConical size={20} />}>
           <LinkButton variant="primary" href={routes.evals}>
             Back to evals
@@ -32,61 +32,38 @@ const EvalDetails = () => {
   }
 
   const tabs: { value: EvalTab; label: string }[] = [
-    { value: "results", label: page.run ? `Run #${page.run.number} results` : "Results" },
-    { value: "questions", label: `Questions (${data?.questionCount ?? 0})` },
-    { value: "history", label: `Run history (${page.runs.length})` },
+    { value: "results", label: page.run ? `Run #${page.run.number}` : "Results" },
+    { value: "questions", label: `Questions ${data?.questionCount ?? 0}` },
+    { value: "history", label: `History ${page.runs.length}` },
   ];
 
   return (
-    <PageShell crumbs={[{ label: "Evals", to: routes.evals }, { label: data?.name ?? "…" }]} isLoading={page.isLoading}>
+    <PageShell isLoading={page.isLoading}>
       <PageHeader
         title={data?.name ?? "Loading the eval set"}
-        description={data?.description ?? (page.isLoading ? "Loading the description" : "No description")}
-        backTo={routes.evals}
+        description={data ? `${data.questionCount} questions on ${data.collectionName}${page.judge ? ` · judged by ${page.judge}` : ""}` : "Loading the eval set"}
       >
+        <LinkButton variant="ghost" href={routes.evals}>
+          All eval sets
+        </LinkButton>
         <Button
           variant="primary"
-          icon={<Icon.Zap size={16} />}
+          size="lg"
+          className="btn-run"
           loading={page.isRunning}
           disabled={!page.canRun || !data}
           title={page.canRun ? undefined : "Not available in the demo"}
           onClick={page.handleRun}
         >
-          <span className="t-tabular">{page.runLabel}</span>
+          <span className="t-tabular">{page.runs.length > 0 && !page.isRunning ? "Run again" : page.runLabel}</span>
         </Button>
       </PageHeader>
 
-      <dl className="facts">
-        <div>
-          <dt className="fact-label">Collection</dt>
-          <dd className="fact-value">{data?.collectionName ?? "Loading collection"}</dd>
-        </div>
-        <div>
-          <dt className="fact-label">Questions</dt>
-          <dd className="fact-value">{data?.questionCount ?? 0}</dd>
-        </div>
-        <div>
-          <dt className="fact-label">Judge</dt>
-          <dd className="fact-value">{page.judge ?? "—"}</dd>
-        </div>
-      </dl>
+      <RunSummary run={page.run} previous={page.previous} detail={page.runDetail.data} questionCount={data?.questionCount ?? 0} />
 
-      {(page.isLoading || (page.runs.length > 0 && page.run)) && (
-        <section className="grid gap-3">
-          <div className="row justify-between">
-            <h2 className="t-section">
-              {page.run ? (page.run.id === page.runs[0]?.id ? `Latest run · #${page.run.number}` : `Run #${page.run.number}`) : "Latest run"}
-            </h2>
-            <span className="t-note">
-              {page.run?.startedAt ? formatDateTime(page.run.startedAt) : ""}
-              {page.run?.durationMs ? ` · ${formatDuration(page.run.durationMs)}` : ""}
-            </span>
-          </div>
-          <RunCards run={page.run} previous={page.previous} />
-        </section>
-      )}
-
-      <Tabs variant="underline" value={page.tab} onValueChange={(next) => page.setTab(next as EvalTab)} tabs={tabs} />
+      <div className="eval-tabs">
+        <Tabs label="Eval set" value={page.tab} onValueChange={(next) => page.setTab(next as EvalTab)} tabs={tabs} />
+      </div>
 
       {page.tab === "results" && (
         <ResultsTab

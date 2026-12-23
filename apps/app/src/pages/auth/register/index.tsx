@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { Button, Input } from "@cloudflare/kumo";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/field";
 
 import { AuthHeading } from "@/components/shared/auth-heading";
 import { PasswordInput } from "@/components/shared/password-input";
@@ -16,42 +17,25 @@ const Register = () => {
   return (
     <>
       <AuthHeading title="Create your account" description="Start with a free workspace. No credit card required." />
-      <form onSubmit={handleSubmit} noValidate className="grid gap-4">
-        <Input label="Full name" className="w-full" autoComplete="name" placeholder="Enter your full name" error={errors.name?.message} {...register("name")} />
-        <Input
-          label="Work email"
-          type="email"
-          className="w-full"
-          autoComplete="email"
-          placeholder="Enter your email address"
-          error={errors.email?.message}
-          {...register("email")}
+      <form onSubmit={handleSubmit} noValidate className="auth-form">
+        <Input label="Full name" autoComplete="name" error={errors.name?.message} {...register("name")} />
+        <Input label="Work email" type="email" autoComplete="email" error={errors.email?.message} {...register("email")} />
+        <PasswordInput
+          id="register-password"
+          label="Password"
+          autoComplete="new-password"
+          error={errors.password?.message}
+          shown={showPassword}
+          onToggle={() => setShowPassword((value) => !value)}
+          {...register("password")}
         />
-        <div className="grid gap-2">
-          <label htmlFor="register-password" className="t-medium">
-            Password
-          </label>
-          <PasswordInput
-            id="register-password"
-            label="Password"
-            autoComplete="new-password"
-            placeholder="Create a password"
-            error={errors.password?.message}
-            shown={showPassword}
-            onToggle={() => setShowPassword((value) => !value)}
-            {...register("password")}
-          />
-          {!errors.password && <span className="t-note">At least 8 characters.</span>}
-        </div>
-        <Button type="submit" variant="primary" size="lg" className="w-full justify-center" loading={isCreating}>
+        {!errors.password && <span className="t-sub">At least 8 characters.</span>}
+        <Button type="submit" variant="primary" size="lg" loading={isCreating}>
           Create account
         </Button>
       </form>
-      <p className="t-sub text-center">
-        Already have an account?{" "}
-        <Link to={routes.login} className="t-link">
-          Sign in
-        </Link>
+      <p className="auth-alt">
+        Already have an account? <Link to={routes.login}>Sign in</Link>
       </p>
     </>
   );

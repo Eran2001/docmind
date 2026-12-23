@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button, Input } from "@cloudflare/kumo";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/field";
 
 import type { User } from "@/types";
 
@@ -38,9 +39,9 @@ export const ProfileForm = ({ user }: { user: User | undefined }) => {
   );
 
   return (
-    <form onSubmit={handleSave} noValidate className="grid gap-4">
+    <form onSubmit={handleSave} noValidate className="set-form">
       <Input label="Full name" className="w-full" autoComplete="name" placeholder="Enter your full name" error={errors.name?.message} {...register("name")} />
-      <div className="grid gap-1">
+      <div className="set-field">
         <Input
           label="Email"
           type="email"
@@ -52,7 +53,7 @@ export const ProfileForm = ({ user }: { user: User | undefined }) => {
         />
         {!errors.email && user && email !== user.email && <span className="t-note">You'll sign in with the new address from now on.</span>}
       </div>
-      <div className="row justify-end">
+      <div className="set-actions">
         <Button type="submit" variant="primary" disabled={!isDirty} loading={update.isPending}>
           Save changes
         </Button>

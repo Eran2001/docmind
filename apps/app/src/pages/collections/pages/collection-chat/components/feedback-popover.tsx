@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { Button, InputArea, Popover } from "@cloudflare/kumo";
+import { Popover } from "@cloudflare/kumo";
+import { Button } from "@/components/ui/button";
+import { InputArea } from "@/components/ui/field";
 
 import type { Message } from "@/types";
 
@@ -41,7 +43,11 @@ export const FeedbackPopover = ({ message, conversationId }: FeedbackPopoverProp
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <Popover.Trigger
-        render={<Button variant="ghost" size="sm" shape="square" aria-label="Bad answer" aria-pressed={isDown} icon={<Icon.ThumbsDown size={16} />} />}
+        render={
+          <button type="button" className="icon-btn" aria-label="Not helpful" aria-pressed={isDown}>
+            <Icon.ThumbsDown size={19} />
+          </button>
+        }
       />
       <Popover.Content className="w-80 p-4">
         <div className="grid gap-3">

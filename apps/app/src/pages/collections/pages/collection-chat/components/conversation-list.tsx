@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Button, LinkButton } from "@cloudflare/kumo";
+import { Button, LinkButton } from "@/components/ui/button";
 
 import type { Conversation } from "@/types";
 

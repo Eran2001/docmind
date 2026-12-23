@@ -1,34 +1,249 @@
 @layer components {
   .hero {
-    display: grid;
-    gap: 3.5rem;
-    max-width: var(--page-width);
-    margin: 0 auto;
-    padding: clamp(3rem, 8vw, 6rem) var(--gutter) clamp(3rem, 6vw, 5rem);
+    background: var(--blue);
+    color: #fff;
   }
-  .hero-copy {
-    display: grid;
-    justify-items: center;
-    gap: 1.5rem;
-    text-align: center;
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    height: 5.75rem;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .nav-brand {
+    margin-right: auto;
+  }
+  .nav-link {
+    padding: 0.75rem 0;
+    border-bottom: 0.125rem solid transparent;
+  }
+  .nav-link:hover {
+    border-color: var(--mark);
+  }
+  .hero-kicker {
+    padding: 1.75rem 0 0.875rem;
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--on-blue);
   }
   .hero-title {
-    max-width: 18ch;
-    font-family: var(--font-serif);
-    font-weight: 500;
-    font-size: clamp(2.75rem, 7vw, 5.5rem);
-    line-height: 1.02;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
+    font-weight: 600;
+    font-size: clamp(3.375rem, 10.1cqw, 9.75rem);
+    line-height: 1.09;
+    letter-spacing: -0.052em;
+  }
+  .hero-title span {
+    display: block;
+  }
+  .hero-title span + span {
+    margin-top: 0.06em;
+  }
+  .hero-title .hl-big {
+    font-style: normal;
+    padding: 0 0.09em;
+    margin-left: -0.03em;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 24.5rem) minmax(0, 1fr);
+    gap: 3.5rem;
+    padding: 2.5rem 0 3.5rem;
+    align-items: start;
+  }
+  .hero-text {
+    padding-top: 0.75rem;
+  }
+  .hero-lede {
+    font-size: 1.3125rem;
+    line-height: 1.52;
+    text-wrap: pretty;
   }
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: 0.75rem;
+    padding: 2rem 0 1.75rem;
   }
   .hero-note {
-    font-size: 0.8125rem;
-    color: var(--ink-mute);
+    font-size: 1rem;
+    color: var(--on-blue);
+  }
+
+  /* The scene: three pages, the answer on top of them, and the questions to try. */
+  .scene {
+    position: relative;
+    height: 35.75rem;
+  }
+  .sheet {
+    position: absolute;
+    width: 24.75rem;
+    height: 32.5rem;
+    right: 1.75rem;
+    top: 0;
+    padding: 2.125rem 2.25rem;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    box-shadow: 0 1.875rem 3.75rem -1.125rem rgb(10 8 70 / 0.55);
+  }
+  .sheet-3 {
+    transform: translate(calc(var(--px, 0) * -0.875rem), calc(var(--py, 0) * -0.625rem)) rotate(9deg);
+    background: var(--lavender-deep);
+  }
+  .sheet-2 {
+    transform: translate(calc(var(--px, 0) * -0.375rem), calc(var(--py, 0) * -0.3125rem)) rotate(5.5deg);
+    background: var(--lavender-mid);
+  }
+  .sheet-1 {
+    transform: translate(calc(var(--px, 0) * 0.5rem), calc(var(--py, 0) * 0.375rem)) rotate(1.6deg);
+  }
+  .sheet-file {
+    padding-bottom: 1.625rem;
+    font-family: var(--font-sans);
+    font-size: 0.90625rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .lines {
+    display: grid;
+    gap: 0.8125rem;
+  }
+  .lines-top {
+    padding-bottom: 1.875rem;
+  }
+  .lines-bottom {
+    padding-top: 1.875rem;
+  }
+  .lines-blank {
+    gap: 0.9375rem;
+  }
+  .bar-title {
+    width: 46%;
+    height: 0.8125rem;
+    background: #c6c6d8;
+  }
+  .sheet-text {
+    font-size: 1.4375rem;
+    line-height: 1.5;
+  }
+  .answer-card {
+    position: absolute;
+    left: 0;
+    top: 2.75rem;
+    z-index: 4;
+    width: 25.25rem;
+    padding: 1.625rem 1.75rem 1.75rem;
+    border-radius: 1.375rem;
+    background: var(--night);
+    color: #fff;
+    font-size: 1.1875rem;
+    line-height: 1.55;
+    box-shadow: 0 2.125rem 4.375rem -1.25rem rgb(8 6 60 / 0.7);
+  }
+  .answer-ask {
+    padding-bottom: 0.75rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--night-dim);
+  }
+  .thread {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 6;
+  }
+  .thread-path {
+    fill: none;
+    stroke: var(--mark);
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .draw {
+    stroke-dasharray: 1;
+    animation: draw 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .questions {
+    position: absolute;
+    left: 0;
+    top: 19.875rem;
+    z-index: 7;
+    width: 25.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.625rem;
+  }
+  .questions button {
+    min-height: 2.875rem;
+    padding: 0.5rem 1.125rem;
+    border-radius: 1.4375rem;
+    background: rgb(255 255 255 / 0.14);
+    color: #fff;
+    font-size: 0.96875rem;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+  .questions button:hover {
+    background: rgb(255 255 255 / 0.24);
+  }
+  .questions button[aria-pressed="true"] {
+    background: #fff;
+    color: var(--ink);
+  }
+
+  @container site (max-width: 68.75rem) {
+    .hero-grid,
+    .split {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 3rem;
+    }
+    .section {
+      padding: 6rem 0;
+    }
+  }
+  @container site (max-width: 51.25rem) {
+    .wrap {
+      padding: 0 1.25rem;
+    }
+    .nav-link {
+      display: none;
+    }
+    .nav {
+      height: 4.75rem;
+    }
+    .hero-grid {
+      padding: 2rem 0 3.5rem;
+    }
+    .scene {
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .scene .thread,
+    .sheet-2,
+    .sheet-3 {
+      display: none;
+    }
+    .answer-card,
+    .questions,
+    .sheet {
+      position: relative;
+      inset: auto;
+      width: 100%;
+    }
+    .questions {
+      order: -1;
+    }
+    .sheet {
+      height: auto;
+      transform: none;
+      padding: 1.625rem 1.5rem;
+    }
+    .answer-card {
+      padding: 1.375rem;
+    }
   }
 }

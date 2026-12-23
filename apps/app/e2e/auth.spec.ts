@@ -12,8 +12,8 @@ const register = async (page: Page, email: string) => {
 };
 
 const signOut = async (page: Page) => {
-  await page.getByRole("button", { name: "Account menu" }).click();
-  await page.getByRole("menuitem", { name: /Sign out/ }).click();
+  await page.getByRole("link", { name: "Settings" }).click();
+  await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page).toHaveURL(/\/sign-in/);
 };
 

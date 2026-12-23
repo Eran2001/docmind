@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Button } from "@cloudflare/kumo";
+import { Button } from "@/components/ui/button";
 
 import * as Icon from "@/components/icons";
 

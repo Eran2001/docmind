@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "^5.2.8",
+    "@fontsource-variable/host-grotesk": "^5.3.1",
     "@fontsource-variable/newsreader": "^5.2.10",
     "@tanstack/react-router": "1.170.46",
     "@tanstack/react-start": "1.169.4",

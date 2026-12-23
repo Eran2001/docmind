@@ -1,11 +1,11 @@
-import { Button } from "@cloudflare/kumo";
+import { Button } from "@/components/ui/button";
 
 import type { EvalRunDetail } from "@/types";
 
 import * as Icon from "@/components/icons";
 import { EmptyList } from "@/components/shared/empty-list";
 
-import { ResultsTable } from "./results-table";
+import { ResultsList } from "./results-list";
 
 interface ResultsTabProps {
   hasRuns: boolean;
@@ -32,7 +32,7 @@ export const ResultsTab = ({ hasRuns, run, isRunLoading, isRunning, onRun }: Res
   if (isRunLoading || !run) return <p className="t-sub py-10 text-center">Loading the results…</p>;
   if (run.status === "queued" || run.status === "running") {
     return (
-      <section className="panel">
+      <section className="pn">
         <div className="state">
           <span className="state-icon">
             <Icon.LoaderCircle size={20} className="animate-spin" />
@@ -54,5 +54,5 @@ export const ResultsTab = ({ hasRuns, run, isRunLoading, isRunning, onRun }: Res
       </EmptyList>
     );
   }
-  return <ResultsTable run={run} />;
+  return <ResultsList run={run} />;
 };

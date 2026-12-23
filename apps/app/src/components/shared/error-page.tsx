@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Button } from "@cloudflare/kumo";
+import { Button } from "@/components/ui/button";
 
 interface ErrorPageProps {
   /** The error number, when there is one. */

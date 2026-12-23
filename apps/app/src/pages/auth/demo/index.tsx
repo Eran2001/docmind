@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Button } from "@cloudflare/kumo";
+import { Button } from "@/components/ui/button";
 
 import * as Icon from "@/components/icons";
 import { StatePanel } from "@/components/shared/state-panel";

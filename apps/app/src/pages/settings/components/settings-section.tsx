@@ -2,18 +2,15 @@ import type { ReactNode } from "react";
 
 interface SettingsSectionProps {
   title: string;
-  description: string;
-  danger?: boolean;
+  description?: string;
   children: ReactNode;
 }
 
-/** Title and description on top, the form below. */
-export const SettingsSection = ({ title, description, danger = false, children }: SettingsSectionProps) => (
-  <section className="panel panel-pad grid content-start gap-4">
-    <div className="grid gap-1">
-      <h2 className={danger ? "t-section t-danger" : "t-section"}>{title}</h2>
-      <p className="t-note">{description}</p>
-    </div>
+/** A panel with its title, a quiet line under it if needed, and the form. */
+export const SettingsSection = ({ title, description, children }: SettingsSectionProps) => (
+  <section className="pn set-panel">
+    <h2>{title}</h2>
+    {description && <p className="t-sub set-note">{description}</p>}
     {children}
   </section>
 );

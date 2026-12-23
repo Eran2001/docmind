@@ -1,261 +1,339 @@
 @layer components {
-  .section {
-    max-width: var(--page-width);
-    margin: 0 auto;
-    padding: clamp(3.5rem, 8vw, 6.5rem) var(--gutter);
-    display: grid;
-    gap: 1.25rem;
-    justify-items: start;
+  .statement {
+    background: var(--night);
+    color: #fff;
+    padding: 7rem 0 6.5rem;
   }
-  .section-narrow {
-    max-width: 52rem;
-  }
-  .section-title {
-    max-width: 22ch;
-    font-family: var(--font-serif);
-    font-weight: 500;
-    font-size: clamp(2rem, 4.4vw, 3.25rem);
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-  }
-  .section-title em {
-    font-style: italic;
-    color: var(--indigo-deep);
-  }
-  .section-lead {
-    max-width: 40rem;
-    color: var(--ink-soft);
-    font-size: 1.0625rem;
+  .statement h2 {
+    font-size: clamp(2.75rem, 6.7cqw, 6.5rem);
+    line-height: 1.12;
     text-wrap: pretty;
   }
-  .section-split {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
-    gap: clamp(2rem, 6vw, 5rem);
+  .statement-cols {
+    padding-top: 4rem;
+    gap: 4rem;
+    font-size: 1.3125rem;
+    color: var(--night-text);
   }
-  .section-split > div:first-child {
-    display: grid;
-    gap: 1.25rem;
-    justify-items: start;
-  }
-
-  /* The problem: one large statement. */
-  .problem {
-    justify-items: center;
-    text-align: center;
-    background: var(--night);
-    max-width: none;
-    color: oklch(96% 0.005 90);
-  }
-  .problem-title {
-    max-width: 24ch;
-    font-family: var(--font-serif);
-    font-weight: 500;
-    font-size: clamp(2.25rem, 5.4vw, 4.25rem);
-    line-height: 1.08;
-    letter-spacing: -0.02em;
-    text-wrap: balance;
-  }
-  .problem .mark {
-    color: oklch(20% 0.03 280);
-  }
-  .problem-notes {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1rem 3rem;
-    max-width: 52rem;
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    line-height: 1.6;
-    color: oklch(72% 0.02 280);
-  }
-  .problem-notes p {
-    max-width: 22rem;
+  .statement-cols p {
+    max-width: 23em;
   }
 
-  .steps {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
-    width: 100%;
-    margin-top: 1rem;
-  }
+  /* How it works: four steps on the left, what each one looks like on the right. */
   .step {
-    display: grid;
-    align-content: start;
-    gap: 0.625rem;
-    padding: 1.5rem;
-    background: var(--card);
-    border: 0.0625rem solid var(--line);
-    border-radius: var(--radius);
-  }
-  .step-number {
-    font-family: var(--font-mono);
-    font-size: 0.8125rem;
-    color: var(--indigo-deep);
-  }
-  .step h3,
-  .details h3 {
-    font-size: 1.125rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-  .step p,
-  .details p {
-    color: var(--ink-soft);
-    font-size: 0.9375rem;
-  }
-
-  .cases {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
+    display: block;
     width: 100%;
-    margin-top: 0.5rem;
+    padding: 1.375rem 0;
+    border-top: 0.09375rem solid var(--line);
   }
-  .case {
-    display: grid;
-    gap: 0.625rem;
-    padding: 1.5rem;
-    background: var(--card);
-    border: 0.0625rem solid var(--line);
-    border-radius: var(--radius);
+  .step:last-child {
+    border-bottom: 0.09375rem solid var(--line);
   }
-  .case-kind {
-    justify-self: start;
-    padding: 0.125rem 0.625rem;
-    border-radius: 999px;
-    background: var(--indigo-soft);
-    color: var(--indigo-deep);
-    font-size: 0.75rem;
-    font-weight: 600;
+  .step[aria-expanded="true"] {
+    border-top-color: var(--blue);
   }
-  .case-query {
-    font-size: 1.0625rem;
-    font-weight: 560;
+  .step h3 {
+    color: var(--ink-faint);
   }
-  .case-from,
-  .case-text {
-    font-size: 0.8125rem;
-    color: var(--ink-mute);
+  .step[aria-expanded="true"] h3 {
+    color: var(--ink);
   }
-
-  .honest {
+  .step p {
+    padding-top: 0.5rem;
+    color: var(--ink-soft);
+  }
+  .stage {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 0.875rem;
-    padding: 1.5rem;
-    background: var(--paper-deep);
-    border-radius: var(--radius);
+    justify-content: center;
+    gap: 1rem;
+    height: 37.5rem;
+    padding: 3rem;
+    border-radius: 2rem;
+    background: var(--lavender);
+    overflow: hidden;
   }
-
-  .points {
-    display: grid;
-    gap: 0.75rem;
-  }
-  .points li {
-    position: relative;
-    padding-left: 1.5rem;
-    color: var(--ink-soft);
-  }
-  .points li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.5625rem;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--mark);
-    box-shadow: 0 0 0 0.0625rem var(--line);
-  }
-
-  .eval-card {
-    display: grid;
-    gap: 1.25rem;
-    padding: 1.5rem;
-    background: var(--card);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-  }
-  .eval-card figcaption {
+  .file {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 1rem;
+    padding: 1.25rem 1.375rem;
+    border-radius: 1rem;
+    background: #fff;
+    font-size: 1.125rem;
+    font-weight: 500;
   }
-  .tag {
-    padding: 0.125rem 0.625rem;
-    border-radius: 999px;
-    background: var(--paper-deep);
-    font-size: 0.75rem;
-    color: var(--ink-mute);
-  }
-  .scores {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem;
-  }
-  .score {
-    display: grid;
-    gap: 0.125rem;
-    padding: 0.75rem 1rem;
-    border: 0.0625rem solid var(--line);
-    border-radius: 0.75rem;
-  }
-  .score span {
-    font-size: 0.75rem;
-    color: var(--ink-mute);
-  }
-  .score b {
-    font-size: 1.5rem;
-    letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums;
-  }
-  .delta {
-    justify-self: start;
-    font-size: 0.75rem;
-    font-style: normal;
-    color: var(--ink-mute);
-  }
-  .delta-up {
+  .file-ok {
+    display: flex;
+    align-items: center;
+    gap: 0.4375rem;
+    margin-left: auto;
+    font-size: 1rem;
+    font-weight: 600;
     color: var(--ok);
   }
-  .eval-row {
-    display: grid;
-    gap: 0.375rem;
-    padding-top: 1rem;
-    border-top: 0.0625rem solid var(--line);
-    font-size: 0.875rem;
-  }
-  .eval-q {
+  .drop {
+    margin-top: 0.75rem;
+    padding: 2.75rem 1.375rem;
+    border: 0.125rem dashed #8e8be6;
+    border-radius: 1rem;
+    text-align: center;
     font-weight: 600;
+    color: #2b27b0;
   }
-  .eval-label {
-    display: inline-block;
-    min-width: 5rem;
-    font-size: 0.75rem;
-    color: var(--ink-mute);
+  .bubble {
+    align-self: flex-end;
+    padding: 1.125rem 1.5rem;
+    border-radius: 1.375rem 1.375rem 0.375rem 1.375rem;
+    background: var(--blue);
+    color: #fff;
+    font-size: 1.3125rem;
   }
-  .eval-judge {
-    font-size: 0.8125rem;
-    color: var(--ink-mute);
+  .bubble-small {
+    font-size: 1.1875rem;
+  }
+  .rewrite {
+    margin-top: 1.75rem;
+    padding: 1.75rem 1.875rem;
+    border-radius: 1.375rem;
+    background: #fff;
+  }
+  .rewrite-old {
+    font-size: 1.0625rem;
+    color: var(--ink-soft);
+    text-decoration: line-through;
+  }
+  .rewrite-new {
+    padding-top: 0.5rem;
+    font-size: 1.6875rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+  .reply {
+    padding: 2.125rem 2.25rem;
+    border-radius: 1.5rem;
+    background: #fff;
+    font-size: 1.5625rem;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+  }
+  .stage-page {
+    margin: 4.375rem 1.5rem -10rem;
+    padding: 2.75rem 3rem 12.5rem;
+    box-shadow: 0 1.875rem 3.75rem -1.5rem rgb(30 26 140 / 0.45);
+  }
+  .stage-page-file {
+    padding-bottom: 1.5rem;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .stage-page-text {
+    font-size: 1.8125rem;
+    line-height: 1.5;
   }
 
-  .details {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.5rem;
-    width: 100%;
-    margin-top: 1.5rem;
-    padding-top: 2rem;
-    border-top: 0.0625rem solid var(--line);
+  /* Search: two cards that show the two ways. */
+  .search-head {
+    padding: 0.875rem 0 3.25rem;
   }
-  .details article {
+  .srch {
+    display: flex;
+    flex-direction: column;
+    min-height: 27.5rem;
+    padding: 2.75rem;
+    border-radius: 2rem;
+  }
+  .srch-meaning {
+    background: var(--blue);
+    color: #fff;
+  }
+  .srch-keyword {
+    background: var(--mist);
+  }
+  .srch-ask {
+    padding-top: 2.875rem;
+    font-size: 1.125rem;
+    color: var(--on-blue);
+  }
+  .srch-keyword .srch-ask {
+    color: var(--ink-soft);
+  }
+  .srch-ask b {
+    display: block;
+    font-weight: 600;
+    font-size: clamp(2.125rem, 3.5cqw, 3.125rem);
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+    color: #fff;
+  }
+  .srch-keyword .srch-ask b {
+    color: var(--ink);
+  }
+  .srch-curve {
+    margin: 0.375rem 0 0.375rem 1.75rem;
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+  .srch-curve-yellow {
+    stroke: var(--mark);
+  }
+  .srch-curve-blue {
+    stroke: var(--blue);
+  }
+  .srch-passage {
+    font-family: var(--font-serif);
+    font-size: clamp(1.5625rem, 2.4cqw, 2.125rem);
+    line-height: 1.4;
+  }
+  .srch-source {
+    padding-top: 0.875rem;
+    font-size: 1.0625rem;
+    color: var(--on-blue);
+  }
+  .srch-keyword .srch-source {
+    color: var(--ink-soft);
+  }
+  .srch-note {
+    margin-top: auto;
+    padding-top: 2rem;
+  }
+
+  /* Citations: the answer that admits the documents don't say. */
+  .nofind {
+    padding: 3.25rem;
+    border-radius: 2rem;
+    background: var(--night);
+    color: #fff;
+  }
+  .nofind-ask {
+    display: inline-block;
+    padding: 0.875rem 1.25rem;
+    border-radius: 1.25rem 1.25rem 0.375rem 1.25rem;
+    background: var(--blue);
+  }
+  .nofind-answer {
+    padding: 2.75rem 0 3rem;
+    font-size: clamp(2.125rem, 3.7cqw, 3.375rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+  }
+  .nofind-note {
+    color: var(--night-text);
+  }
+
+  /* Evals: what they are for, and an example run. */
+  .points {
     display: grid;
-    align-content: start;
-    gap: 0.375rem;
+    gap: 1rem;
+    color: var(--ink-mid);
+  }
+  .points li {
+    display: flex;
+    gap: 0.875rem;
+  }
+  .points .icon {
+    stroke: var(--blue);
+  }
+  .evp {
+    padding: 2.75rem 3rem;
+    border-radius: 2rem;
+    box-shadow:
+      0 0 0 0.09375rem var(--line),
+      0 3.125rem 5.625rem -3.125rem rgb(30 26 140 / 0.4);
+  }
+  .evp-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 1.75rem;
+  }
+  .evp-head span {
+    font-size: 1rem;
+    color: var(--ink-soft);
+  }
+  .evp-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(14.375rem, 100%), 1fr));
+    column-gap: 2.5rem;
+  }
+  .met {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.875rem;
+    padding: 1.5rem 0;
+    border-top: 0.09375rem solid var(--line);
+  }
+  .met-name {
+    flex: 1 0 100%;
+    font-size: 1.0625rem;
+    color: var(--ink-soft);
+  }
+  .met b {
+    font-size: 3.875rem;
+    font-weight: 600;
+    letter-spacing: -0.055em;
+    line-height: 1;
+  }
+  .met-change {
+    font-weight: 600;
+    font-size: 1.0625rem;
+    color: var(--ink-soft);
+  }
+  .met-good {
+    color: var(--ok);
+  }
+  .evp-result {
+    margin-top: 0.25rem;
+    padding-top: 1.75rem;
+    border-top: 0.09375rem solid var(--line);
+  }
+  .evp-result h3 {
+    padding-bottom: 0.875rem;
+  }
+  .evp-result dl {
+    display: grid;
+    grid-template-columns: 6.25rem 1fr;
+    gap: 0.5rem 0.75rem;
+    font-size: 1.0625rem;
+  }
+  .evp-result dt,
+  .evp-result > p {
+    color: var(--ink-soft);
+  }
+  .evp-result > p {
+    padding-top: 0.875rem;
+    font-size: 1.0625rem;
+  }
+
+  @container site (max-width: 51.25rem) {
+    .statement {
+      padding: 5.5rem 0;
+    }
+    .section {
+      padding: 5rem 0;
+    }
+    .stage {
+      height: auto;
+      min-height: 27.5rem;
+      padding: 1.25rem;
+      border-radius: 1.5rem;
+    }
+    .srch {
+      padding: 1.625rem 1.375rem;
+      border-radius: 1.5rem;
+      min-height: 0;
+    }
+    .nofind,
+    .evp {
+      padding: 2rem 1.375rem;
+    }
   }
 }

@@ -1,5 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
-import { Button } from "@cloudflare/kumo";
+import { Button } from "@/components/ui/button";
 
 import * as Icon from "@/components/icons";
 import { EmptyList } from "@/components/shared/empty-list";
@@ -19,20 +19,15 @@ const Evals = () => {
   const isEmpty = !page.isLoading && !page.isError && page.all.length === 0;
 
   return (
-    <PageShell crumbs={[{ label: "Evals" }]} isLoading={page.isLoading}>
+    <PageShell isLoading={page.isLoading}>
       <PageHeader title="Evals" description="Test questions with known answers. Run them after changing documents or retrieval settings to catch regressions.">
+        {page.all.length > 0 && <SearchBox label="Filter eval sets" placeholder="Filter eval sets" value={page.query} onChange={page.setQuery} />}
         {page.canCreate && (
-          <Button variant="primary" icon={<Icon.Plus size={16} />} onClick={() => page.setCreating(true)}>
+          <Button variant="primary" size="lg" icon={<Icon.Plus size={16} />} onClick={() => page.setCreating(true)}>
             New eval set
           </Button>
         )}
       </PageHeader>
-
-      {page.all.length > 0 && (
-        <div className="row">
-          <SearchBox label="Filter eval sets" placeholder="Filter eval sets" value={page.query} onChange={page.setQuery} />
-        </div>
-      )}
 
       {page.isError && (
         <EmptyList title="Couldn't load eval sets" description={page.errorMessage} icon={<Icon.TriangleAlert size={20} className="t-danger" />}>
@@ -53,7 +48,7 @@ const Evals = () => {
       )}
 
       {(page.isLoading || page.all.length > 0) && (
-        <section className="panel panel-column">
+        <section className="pn">
           {page.visible.length === 0 && !page.isLoading ? (
             <p className="t-sub py-10 text-center">No eval sets match “{page.query}”.</p>
           ) : (

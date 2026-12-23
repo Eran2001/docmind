@@ -1,27 +1,23 @@
-import { LinkButton } from "@cloudflare/kumo";
+import { LinkButton } from "@/components/ui/button";
 
 import * as Icon from "@/components/icons";
 
-import { CHAT_SUGGESTIONS } from "@/config/constants";
 import { routes } from "@/config/routes";
 
 interface ChatEmptyProps {
   collectionId: string;
   collectionName: string;
   readyDocuments: number;
-  onAsk: (question: string) => void;
 }
 
-export const ChatEmpty = ({ collectionId, collectionName, readyDocuments, onAsk }: ChatEmptyProps) => {
+/** What the page says before the first question. Suggestions sit above the box. */
+export const ChatEmpty = ({ collectionId, collectionName, readyDocuments }: ChatEmptyProps) => {
   if (readyDocuments === 0) {
     return (
       <div className="chat-empty">
-        <span className="state-icon">
-          <Icon.FileText size={20} />
-        </span>
-        <h2 className="t-page">Upload a document to start chatting</h2>
-        <p className="state-text">There are no processed documents in {collectionName} yet. Answers are drawn from documents once they finish processing.</p>
-        <LinkButton variant="primary" href={routes.collection(collectionId)}>
+        <p className="chat-empty-title">Add a document to start asking.</p>
+        <p className="t-sub">There are no processed documents in {collectionName} yet. Answers come from documents once they finish processing.</p>
+        <LinkButton variant="primary" href={routes.collection(collectionId)} icon={<Icon.Upload size={20} />}>
           Go to documents
         </LinkButton>
       </div>
@@ -30,21 +26,9 @@ export const ChatEmpty = ({ collectionId, collectionName, readyDocuments, onAsk 
 
   return (
     <div className="chat-empty">
-      <span className="state-icon">
-        <Icon.MessageSquare size={20} />
-      </span>
-      <h2 className="t-page">Ask {collectionName}</h2>
-      <p className="state-text">
-        Answers are drawn from {readyDocuments} {readyDocuments === 1 ? "document" : "documents"} and cite the exact page they come from.
+      <p className="chat-empty-title">
+        Ask your documents. <span className="hl hl-big">Check every answer.</span>
       </p>
-      <div className="suggestions">
-        {CHAT_SUGGESTIONS.map((question) => (
-          <button key={question} type="button" className="suggestion" onClick={() => onAsk(question)}>
-            <span>{question}</span>
-            <Icon.ArrowUpRight size={16} aria-hidden />
-          </button>
-        ))}
-      </div>
     </div>
   );
 };
