@@ -10,6 +10,7 @@ interface CitationState {
   panelOpen: boolean | null; // null = follow the layout default until the user toggles
   select: (messageId: string, marker: number) => void;
   togglePanel: (currentlyOpen: boolean) => void;
+  openPanel: () => void;
   closePanel: () => void;
   reset: () => void;
 }
@@ -19,6 +20,7 @@ export const useCitationStore = create<CitationState>((set) => ({
   panelOpen: null,
   select: (messageId, marker) => set({ selected: { messageId, marker }, panelOpen: true }),
   togglePanel: (currentlyOpen) => set({ panelOpen: !currentlyOpen }),
+  openPanel: () => set({ panelOpen: true }),
   closePanel: () => set({ panelOpen: false }),
   reset: () => set({ selected: null }),
 }));

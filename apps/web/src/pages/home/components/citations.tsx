@@ -1,5 +1,5 @@
 export const Citations = () => (
-  <section className="section section-mist">
+  <section className="section section-mist" data-capsule>
     <div className="wrap split split-even">
       <div>
         <p className="eyebrow">Citations</p>

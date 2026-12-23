@@ -61,8 +61,8 @@ export const CitationPanel = ({ collectionId, citation, citations, isOpen, onSel
   <aside className={isOpen ? "pane open" : "pane"} aria-label="Source">
     <div className="bar1 pane-bar">
       <h2>{citation ? `Source ${citation.marker}` : "Source"}</h2>
-      <button type="button" className="icon-btn pane-close" aria-label="Close source" onClick={onClose}>
-        <Icon.X size={20} />
+      <button type="button" className="icon-btn pane-close" aria-label="Hide source" onClick={onClose}>
+        <Icon.PanelRight size={20} />
       </button>
     </div>
     <div className="pane-scroll" data-lenis-prevent>

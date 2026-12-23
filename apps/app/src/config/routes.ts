@@ -6,6 +6,7 @@ export const routes = {
   collection: (id: string) => `/collections/${id}`,
   chat: (collectionId: string, conversationId?: string) =>
     conversationId ? `/collections/${collectionId}/chat/${conversationId}` : `/collections/${collectionId}/chat`,
+  chatHome: "/chat",
   evals: "/evals",
   evalSet: (setId: string) => `/evals/${setId}`,
   usage: "/usage",

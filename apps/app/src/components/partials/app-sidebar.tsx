@@ -1,6 +1,7 @@
 import { Link, useLocation, useParams } from "@tanstack/react-router";
 
 import * as Icon from "@/components/icons";
+import { AccountMenu } from "@/components/partials/account-menu";
 import { DemoBanner } from "@/components/partials/demo-banner";
 import { SidebarTree } from "@/components/partials/sidebar-tree";
 import { DocMindLogo } from "@/components/shared/docmind-logo";
@@ -11,13 +12,13 @@ import { useCollections } from "@/queries/collections-queries";
 import { useMe } from "@/queries/auth-queries";
 import { useThemeStore } from "@/stores/theme-store";
 
-/** The chat page has no list of its own, so its link opens the collection you are in, or else the first one. */
+/** The chat page has no list of its own, so its link opens the collection you are in, or else the first one. With none, it opens a page that says what to create. */
 const useChatTarget = () => {
   const { id } = useParams({ strict: false }) as { id?: string };
   const collections = useCollections();
   const first = collections.data?.[0]?.resourceId;
   const target = id ?? first;
-  return target ? routes.chat(target) : routes.collections;
+  return target ? routes.chat(target) : routes.chatHome;
 };
 
 const ThemeButton = () => {
@@ -54,7 +55,7 @@ export const AppSidebar = () => {
       <SidebarTree />
       <DemoBanner />
       <div className="acc">
-        <span className="acc-name">{user?.name ?? ""}</span>
+        <AccountMenu name={user?.name ?? ""} />
         <ThemeButton />
       </div>
     </div>

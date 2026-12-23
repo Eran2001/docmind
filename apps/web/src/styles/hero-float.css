@@ -1,0 +1,65 @@
+/* The passages that drift in the hero's empty space. Wide screens only: on a phone the hero is a plain column. */
+@layer components {
+  .hero-float {
+    display: none;
+  }
+  @keyframes float-in {
+    from {
+      opacity: 0;
+      transform: translateY(2rem);
+    }
+  }
+  @keyframes drift {
+    50% {
+      transform: translateY(-0.7em);
+    }
+  }
+  @container site (min-width: 56.25rem) {
+    @media (min-height: 34rem) {
+    .hero-float {
+      display: block;
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      margin-top: 3.5svh;
+      margin-bottom: 2svh;
+      container-type: inline-size;
+    }
+    .float-card {
+      position: absolute;
+      width: 17em;
+      margin: 0;
+      bottom: calc(var(--dy) * 1em);
+      font-size: min(1.15cqw, 2.1svh);
+      transform: rotate(calc(var(--turn) * 1deg));
+    }
+    .float-inner {
+      padding: 1.4em 1.5em 1.6em;
+      border-radius: 0.9em;
+      background: #fff;
+      color: var(--paper-ink);
+      box-shadow: 0 1.8em 3.6em -1.7em rgb(10 8 70 / 0.6);
+      animation:
+        float-in 1s cubic-bezier(0.16, 1, 0.3, 1) var(--delay) both,
+        drift 7s ease-in-out calc(var(--delay) + 1s) infinite;
+    }
+    .float-card:nth-child(even) .float-inner {
+      animation-duration: 1s, 8.5s;
+    }
+    .float-card:nth-child(3n) .float-inner {
+      animation-duration: 1s, 6.5s;
+    }
+    .float-card figcaption {
+      padding-bottom: 1em;
+      font-size: 0.85em;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+    .float-card p {
+      font-family: var(--font-serif);
+      font-size: 1.45em;
+      line-height: 1.45;
+    }
+  }
+  }
+}

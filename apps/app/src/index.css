@@ -656,6 +656,28 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
+  .acc-trigger {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    margin-left: -0.625rem;
+    padding: 0 0.625rem;
+    border-radius: var(--dm-r-row);
+    text-align: left;
+    color: inherit;
+  }
+  .acc-trigger:hover,
+  .acc-trigger[data-popup-open] {
+    background: var(--dm-tint);
+  }
+  .acc-text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 
   /* ----- A page: title row, then panels. ----- */
   .main {
@@ -701,10 +723,117 @@
   }
 
   /* ----- Collections: folders, then the documents of the one picked. ----- */
+  .fold-field {
+    position: relative;
+    margin: -0.5rem;
+    padding: 0.5rem;
+  }
+  .fold-field[data-dragging="true"] {
+    user-select: none;
+    cursor: crosshair;
+  }
   .fold-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(15.625rem, 100%), 1fr));
     gap: 1.25rem;
+  }
+  .fold-wrap {
+    position: relative;
+    border-radius: 1.5rem;
+    transition: box-shadow 0.2s;
+  }
+  .fold-wrap[data-checked="true"] {
+    box-shadow: 0 0 0 0.1875rem var(--dm-brand);
+  }
+  /* The tick sits in the corner of the folder's front. It shows on hover and on focus, and stays once the folder is ticked. */
+  .fold-check {
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    border: 0.125rem solid var(--dm-line);
+    background: var(--dm-base);
+    color: transparent;
+    opacity: 0;
+    transition: opacity 0.2s, background 0.2s, color 0.2s, border-color 0.2s, scale 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .fold-wrap:hover .fold-check,
+  .fold-check:focus-visible,
+  .fold-check[aria-pressed="true"] {
+    opacity: 1;
+  }
+  .fold-check[aria-pressed="true"] {
+    background: var(--dm-brand);
+    border-color: var(--dm-brand);
+    color: #fff;
+    scale: 1.08;
+  }
+  @media (hover: none) {
+    .fold-check {
+      opacity: 1;
+    }
+  }
+  .marquee {
+    position: fixed;
+    z-index: 30;
+    border: 0.0625rem solid var(--dm-brand);
+    border-radius: 0.25rem;
+    background: color-mix(in srgb, var(--dm-brand) 12%, transparent);
+    pointer-events: none;
+  }
+  /* The bar for ticked folders, then the few seconds in which a delete can be taken back. */
+  .dock {
+    position: fixed;
+    z-index: 40;
+    bottom: 1.5rem;
+    left: calc(50% + 8.25rem);
+    translate: -50% 0;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+    overflow: hidden;
+    border-radius: var(--dm-r-card);
+    background: var(--dm-ink);
+    color: var(--dm-base);
+    box-shadow: 0 1.25rem 2.5rem -0.75rem rgb(10 8 70 / 0.5);
+    animation: dock-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @keyframes dock-in {
+    from {
+      opacity: 0;
+      translate: -50% 1rem;
+    }
+  }
+  .dock-text {
+    padding-right: 0.5rem;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+  .dock-drain {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 0.1875rem;
+    width: 100%;
+    background: var(--dm-brand);
+    transform-origin: left;
+    animation: drain linear forwards;
+  }
+  @keyframes drain {
+    to {
+      transform: scaleX(0);
+    }
+  }
+  @media (max-width: 64rem) {
+    .dock {
+      left: 50%;
+      bottom: 5rem;
+    }
   }
   .fold {
     position: relative;
@@ -1582,6 +1711,30 @@
 .modal {
   border-radius: var(--dm-r-card);
 }
+
+/* Toasts are always one line: the stack is wide enough for a sentence, and a longer one is cut with an ellipsis.
+   Kumo sizes them with utility classes, which a layered rule cannot beat. */
+div:has(> [data-kumo-swipe-direction]) {
+  width: min(34rem, calc(100vw - 2rem));
+}
+div:has(> [data-toast-icon]) {
+  align-items: center;
+}
+div:has(> [data-toast-title]) {
+  min-width: 0;
+}
+[data-toast-title] {
+  overflow: hidden;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+[data-toast-icon] {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+}
 ::view-transition-old(page) {
   animation: 140ms ease-in both fade-out;
 }
@@ -1949,7 +2102,8 @@ html[data-theme-wave]::view-transition-new(root) {
     overflow: auto;
     padding: 1.75rem;
   }
-  .pane-close {
+  /* The source can be put away to give the conversation the whole width, and brought back. */
+  .src-toggle {
     display: none;
   }
   .pg {
@@ -2063,7 +2217,21 @@ html[data-theme-wave]::view-transition-new(root) {
       stroke-dashoffset: 1;
     }
   }
+  @media (width >= 73.75rem) {
+    .chat[data-pane="closed"] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .chat[data-pane="closed"] .pane {
+      display: none;
+    }
+    .chat[data-pane="closed"] .src-toggle {
+      display: inline-flex;
+    }
+  }
   @media (width < 73.75rem) {
+    .src-toggle {
+      display: inline-flex;
+    }
     .chat {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -2079,9 +2247,6 @@ html[data-theme-wave]::view-transition-new(root) {
     .pane.open {
       visibility: visible;
       transform: none;
-    }
-    .pane-close {
-      display: inline-flex;
     }
     .thread-svg {
       display: none;
@@ -2503,6 +2668,26 @@ html[data-theme-wave]::view-transition-new(root) {
     gap: 1.375rem;
     align-content: start;
   }
+  /* Two columns of equal width: how it looks and who you are on the left, the password and the account on the right. */
+  .set-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: start;
+  }
+  .set-col {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+  }
+  .set-col .set-form:has(> .set-field) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (width < 64rem) {
+    .set-cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
   .set-note {
     margin-top: -1rem;
   }
@@ -2565,7 +2750,7 @@ html[data-theme-wave]::view-transition-new(root) {
   }
   .theme-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
     gap: 1.25rem;
   }
   .theme-card {

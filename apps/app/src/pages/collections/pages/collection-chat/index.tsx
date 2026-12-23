@@ -1,6 +1,7 @@
 import { useParams } from "@tanstack/react-router";
 
 import * as Icon from "@/components/icons";
+import { EmptyList } from "@/components/shared/empty-list";
 import { PageShell } from "@/components/shared/page-shell";
 import { Button, LinkButton } from "@/components/ui/button";
 
@@ -23,17 +24,19 @@ const CollectionChat = () => {
   const name = chat.collection?.name ?? "this collection";
   const list = chat.conversationsQuery;
   const closePanel = () => useCitationStore.getState().closePanel();
+  const openPanel = () => useCitationStore.getState().openPanel();
   const asked = new Set(chat.messages.filter((message) => message.role === "user").map((message) => message.content));
   const suggestions = CHAT_SUGGESTIONS.filter((question) => !asked.has(question)).slice(0, 2);
-  const threadKey = chat.selected ? `${chat.selected.messageId}:${chat.selected.marker}` : "none";
+  const threadKey = `${chat.selected ? `${chat.selected.messageId}:${chat.selected.marker}` : "none"}:${chat.paneState}`;
 
   return (
     <PageShell isLoading={false} fill>
-      <div ref={chat.rootRef} className="chat">
+      <div ref={chat.rootRef} className="chat" data-pane={chat.paneState}>
         <section className="conv" aria-label="Conversation">
           <div className="bar1">
             <h1>{name}</h1>
             <Button variant="ghost" shape="square" aria-label="Earlier chats" icon={<Icon.Clock size={20} />} onClick={() => chat.setListOpen(true)} />
+            <Button variant="ghost" shape="square" className="src-toggle" aria-label="Show source" icon={<Icon.PanelRight size={20} />} onClick={openPanel} />
             <LinkButton variant="secondary" href={routes.chat(id)} icon={<Icon.Plus size={20} />}>
               New chat
             </LinkButton>
@@ -43,13 +46,11 @@ const CollectionChat = () => {
             {chat.isThreadLoading && <p className="t-sub">Loading the conversation…</p>}
 
             {chat.isNotFound && (
-              <div className="chat-empty">
-                <p className="chat-empty-title">Conversation not found.</p>
-                <p className="t-sub">It may have been deleted.</p>
+              <EmptyList title="Conversation not found" description="It may have been deleted." icon={<Icon.MessageSquare size={20} />}>
                 <LinkButton variant="primary" href={routes.chat(id)}>
                   Start a new chat
                 </LinkButton>
-              </div>
+              </EmptyList>
             )}
 
             {chat.isEmpty && !chat.isThreadLoading && !chat.isNotFound && <ChatEmpty collectionId={id} collectionName={name} readyDocuments={chat.isDocumentsLoading ? 1 : chat.readyDocuments} />}

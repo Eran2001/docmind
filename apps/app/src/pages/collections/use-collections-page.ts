@@ -10,6 +10,8 @@ import { getErrorMessage } from "@/lib/api/errors";
 import { useDemo } from "@/queries/auth-queries";
 import { useCollections, useDeleteCollection } from "@/queries/collections-queries";
 
+import { useBulkDelete } from "./use-bulk-delete";
+
 export const useCollectionsPage = () => {
   const [query, setQuery] = useState("");
   // The API does the filtering (?search=); wait a moment after the last keystroke instead of asking on every letter.
@@ -19,6 +21,7 @@ export const useCollectionsPage = () => {
   const isDemo = useDemo() !== null;
   const [isCreating, setCreating] = useState(false);
   const deletion = useConfirmDelete<Collection>();
+  const bulk = useBulkDelete();
 
   const handleDelete = async () => {
     const target = deletion.target;
@@ -31,7 +34,8 @@ export const useCollectionsPage = () => {
   return {
     query,
     setQuery,
-    items: collections.data ?? [],
+    items: (collections.data ?? []).filter((collection) => !bulk.hidden.includes(collection.resourceId)),
+    bulk,
     isLoading: collections.isPending,
     isError: collections.isError,
     errorMessage: collections.isError ? getErrorMessage(collections.error) : "",

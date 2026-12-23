@@ -2,6 +2,7 @@
   :root {
     /* One blue for the top and for actions, a near-black for the dark bands, and one yellow that marks only what was cited. */
     --blue: #3a36d8;
+    --blue-deep: #2e2ab8;
     --ink: #0e0e1b;
     --ink-soft: #4c4c62;
     --ink-mid: #33334a;

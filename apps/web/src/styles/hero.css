@@ -7,9 +7,12 @@
     display: flex;
     align-items: center;
     gap: 2rem;
-    height: 5.75rem;
+    height: 4.5rem;
     font-size: 1rem;
     font-weight: 500;
+  }
+  .hero-bar {
+    height: 4.5rem;
   }
   .nav-brand {
     margin-right: auto;
@@ -44,28 +47,28 @@
     padding: 0 0.09em;
     margin-left: -0.03em;
   }
-  .hero-grid {
+  .showcase-grid {
     display: grid;
     grid-template-columns: minmax(0, 24.5rem) minmax(0, 1fr);
     gap: 3.5rem;
     padding: 2.5rem 0 3.5rem;
     align-items: start;
   }
-  .hero-text {
+  .showcase-text {
     padding-top: 0.75rem;
   }
-  .hero-lede {
+  .showcase-lede {
     font-size: 1.3125rem;
     line-height: 1.52;
     text-wrap: pretty;
   }
-  .hero-actions {
+  .showcase-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
     padding: 2rem 0 1.75rem;
   }
-  .hero-note {
+  .showcase-note {
     font-size: 1rem;
     color: var(--on-blue);
   }
@@ -193,8 +196,54 @@
     color: var(--ink);
   }
 
+  /* The hero is the name and nothing else: the headline as big as the page allows, sitting at the bottom of the first screen. */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+  }
+  .hero .wrap {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 100%;
+    margin: 0;
+    padding-bottom: 6svh;
+  }
+  .hero-bar {
+    margin-bottom: auto;
+  }
+  @container site (min-width: 56.25rem) {
+    .hero {
+      --edge: max(4rem, 5cqw);
+    }
+    .hero .wrap {
+      max-width: none;
+      padding-inline: var(--edge);
+      justify-content: flex-start;
+      padding-bottom: 3svh;
+    }
+    .hero-bar {
+      margin-bottom: 3svh;
+    }
+    .hero-kicker {
+      padding: 0 0 1.5rem;
+      font-size: clamp(1.125rem, 1.7cqw, 1.75rem);
+    }
+    .hero-title {
+      /* Two lines, with the row of passages under them taking at least a third of the screen. */
+      font-size: min(9.2cqw, (61svh - 9rem) / 2.18);
+    }
+  }
+
+  @container site (max-width: 56.1875rem) {
+    .showcase-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 3rem;
+    }
+  }
   @container site (max-width: 68.75rem) {
-    .hero-grid,
     .split {
       grid-template-columns: minmax(0, 1fr);
       gap: 3rem;
@@ -210,10 +259,11 @@
     .nav-link {
       display: none;
     }
-    .nav {
+    .nav,
+    .hero-bar {
       height: 4.75rem;
     }
-    .hero-grid {
+    .showcase-grid {
       padding: 2rem 0 3.5rem;
     }
     .scene {

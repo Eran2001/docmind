@@ -98,6 +98,14 @@ Inside a page folder imports are relative; anything outside it uses the `@/` ali
 - Every app keeps the scrollbar's place (`html { scrollbar-gutter: stable; }`).
 - Smooth scrolling is Lenis from `src/lib/smooth-scroll.ts`. Never add CSS `scroll-behavior: smooth`. Anything with its own
   scroll needs `data-lenis-prevent` (or `allowNestedScroll`). People who ask for reduced motion keep normal scrolling.
+- Scroll animation is GSAP ScrollTrigger on the Lenis glide (Lenis runs on the GSAP ticker). Each effect is one function in
+  `src/lib/motion/`, started from `hooks/use-scroll-motion.ts`, and the page must read whole when the script does not run (the
+  moving state is set by the script, never by the CSS). **Pin with CSS `position: sticky`, never with ScrollTrigger `pin`**:
+  `.site` is a size container, which makes it the containing block of `position: fixed`, so a GSAP pin would scroll away.
+  The hero is `100dvh` and scaled by one unit `--u` (see `styles/hero.css`) so it fits every desktop screen without scrolling.
+- The portal's Collections page deletes in bulk with an undo window (`use-undoable-delete.ts`): nothing is sent until the window
+  ends or the page is left, because the API cannot restore a deleted collection. There is no endpoint to move documents between
+  collections, so the page does not pretend to have drag-and-drop between folders.
 - Call `useScrollOnTop` once at the root, and do not turn on the router's scroll restoration.
 
 ## Public site (`apps/web`)

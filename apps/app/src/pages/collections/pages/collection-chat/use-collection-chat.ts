@@ -69,6 +69,7 @@ export const useCollectionChat = (collectionId: string, conversationId?: string)
   return {
     rootRef,
     isPaneOpen,
+    paneState: panelPreference === null ? "auto" : panelPreference ? "open" : "closed",
     isListOpen,
     setListOpen,
     collection: collection.data,
