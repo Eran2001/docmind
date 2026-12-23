@@ -1,0 +1,107 @@
+/* The showcase: the answer with the page behind it, shown big. It lies over the hero when the page scrolls. */
+@layer components {
+  .showcase {
+    --focus: var(--mark);
+    position: relative;
+    z-index: 2;
+    padding: 6.5rem 0 9.5rem;
+    border-radius: 2.5rem 2.5rem 0 0;
+    background: var(--blue-deep);
+    color: #fff;
+  }
+  .showcase .showcase-title {
+    padding-bottom: 3.5rem;
+    font-size: clamp(2.75rem, 8.2cqw, 9rem);
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+  .showcase-title .hl-big {
+    font-style: normal;
+    padding: 0 0.09em;
+    margin-left: -0.03em;
+  }
+  @container site (min-width: 56.25rem) {
+    .showcase {
+      --edge: max(4rem, 5cqw);
+      --u: min((100cqw - 2 * var(--edge) - 22cqw - 3.5rem) / 950, 1.6px);
+    }
+    .showcase .wrap {
+      max-width: none;
+      padding-inline: var(--edge);
+    }
+    .showcase-grid {
+      grid-template-columns: minmax(0, 22cqw) minmax(0, 1fr);
+      gap: 3.5rem;
+      align-items: center;
+    }
+    .showcase-lede {
+      font-size: clamp(1.0625rem, 1.45cqw, 1.5rem);
+    }
+    .scene {
+      width: calc(950 * var(--u));
+      height: calc(572 * var(--u));
+      margin-left: auto;
+    }
+    .sheet {
+      width: calc(396 * var(--u));
+      height: calc(520 * var(--u));
+      right: calc(28 * var(--u));
+      padding: calc(34 * var(--u)) calc(36 * var(--u));
+    }
+    .sheet-file {
+      padding-bottom: calc(26 * var(--u));
+      font-size: calc(14.5 * var(--u));
+    }
+    .lines {
+      gap: calc(13 * var(--u));
+    }
+    .lines-blank {
+      gap: calc(15 * var(--u));
+    }
+    .lines-top {
+      padding-bottom: calc(30 * var(--u));
+    }
+    .lines-bottom {
+      padding-top: calc(30 * var(--u));
+    }
+    .bar {
+      height: calc(8 * var(--u));
+    }
+    .bar-title {
+      height: calc(13 * var(--u));
+    }
+    .sheet-text {
+      font-size: calc(23 * var(--u));
+    }
+    .answer-card {
+      top: calc(44 * var(--u));
+      width: calc(404 * var(--u));
+      padding: calc(26 * var(--u)) calc(28 * var(--u)) calc(28 * var(--u));
+      border-radius: calc(22 * var(--u));
+      font-size: calc(19 * var(--u));
+    }
+    .answer-ask {
+      padding-bottom: calc(12 * var(--u));
+      font-size: calc(16 * var(--u));
+    }
+    .scene .chip {
+      min-width: calc(24 * var(--u));
+      height: calc(22 * var(--u));
+      padding: 0 calc(7 * var(--u));
+      margin: 0 calc(3 * var(--u));
+      border-radius: calc(7 * var(--u));
+      font-size: calc(13 * var(--u));
+    }
+    .questions {
+      top: calc(318 * var(--u));
+      width: calc(404 * var(--u));
+      gap: calc(10 * var(--u));
+    }
+    .questions button {
+      min-height: calc(46 * var(--u));
+      padding: calc(8 * var(--u)) calc(18 * var(--u));
+      border-radius: calc(23 * var(--u));
+      font-size: calc(15.5 * var(--u));
+    }
+  }
+}

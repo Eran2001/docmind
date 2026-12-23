@@ -1,4 +1,4 @@
-import { Input } from "@cloudflare/kumo";
+import { Input } from "@/components/ui/field";
 
 interface SearchBoxProps {
   label: string;
@@ -8,7 +8,7 @@ interface SearchBoxProps {
 }
 
 export const SearchBox = ({ label, placeholder, value, onChange }: SearchBoxProps) => (
-  <div className="search-box">
-    <Input type="search" className="w-full" aria-label={label} placeholder={placeholder} value={value} onChange={(event) => onChange(event.target.value)} />
+  <div className="top-search">
+    <Input type="search" aria-label={label} placeholder={placeholder} value={value} onChange={(event) => onChange(event.target.value)} />
   </div>
 );

@@ -1,4 +1,5 @@
-import { Button, Dialog } from "@cloudflare/kumo";
+import { Dialog } from "@cloudflare/kumo";
+import { Button } from "@/components/ui/button";
 
 import { useOverlay } from "@/hooks/use-overlay";
 import { usePendingAction } from "@/hooks/use-pending-action";

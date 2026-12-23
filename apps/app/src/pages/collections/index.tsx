@@ -1,64 +1,92 @@
-import { Button } from "@cloudflare/kumo";
+import { useNavigate, useParams } from "@tanstack/react-router";
 
 import * as Icon from "@/components/icons";
 import { NewCollectionDialog } from "@/components/partials/new-collection-dialog";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { EmptyList } from "@/components/shared/empty-list";
-import { FolderArt } from "@/components/shared/folder-art";
 import { PageHeader, PageShell } from "@/components/shared/page-shell";
-import { SearchBox } from "@/components/shared/search-box";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/field";
 
-import { CollectionCard } from "./components/collection-card";
+import { routes } from "@/config/routes";
+
+import { CollectionDocuments } from "./components/collection-documents";
+import { FolderDock } from "./components/folder-dock";
+import { FolderGrid } from "./components/folder-grid";
 import { useCollectionsPage } from "./use-collections-page";
+import { useFolderSelection } from "./use-folder-selection";
 
-const PLACEHOLDER_COUNT = 3;
+const PLACEHOLDERS = [0, 1, 2, 3];
 
+/** Your folders along the top, and the documents of the one you picked below them. */
 const Collections = () => {
   const page = useCollectionsPage();
-  const hasNoCollections = !page.isLoading && !page.isError && page.items.length === 0;
+  const selection = useFolderSelection();
+  const navigate = useNavigate();
+  const { id } = useParams({ strict: false }) as { id?: string };
+  const selected = page.items.find((collection) => collection.resourceId === id) ?? page.items[0];
+
+  const handleDeleteChecked = () => {
+    page.bulk.start(selection.ids);
+    selection.handleClear();
+  };
 
   return (
-    <PageShell crumbs={[{ label: "Collections" }]} isLoading={page.isLoading}>
-      <PageHeader title="Collections" description="Group related documents so answers only draw from the right sources.">
+    <PageShell isLoading={page.isLoading}>
+      <PageHeader title="Collections">
+        <div className="top-search">
+          <Input type="search" aria-label="Find a collection" placeholder="Find a collection" value={page.query} onChange={(event) => page.setQuery(event.target.value)} />
+        </div>
         {page.canChange && (
-          <Button variant="primary" icon={<Icon.Plus size={16} />} onClick={() => page.setCreating(true)}>
+          <Button variant="primary" size="lg" icon={<Icon.Plus size={20} />} onClick={() => page.setCreating(true)}>
             New collection
           </Button>
         )}
       </PageHeader>
 
-      {(page.items.length > 0 || page.isSearching) && (
-        <div className="row filter-row">
-          <SearchBox label="Filter collections" placeholder="Filter collections" value={page.query} onChange={page.setQuery} />
+      {page.isLoading && (
+        <div className="fold-grid" aria-hidden>
+          {PLACEHOLDERS.map((index) => (
+            <span key={index} className="fold">
+              <span className="fold-sheet" />
+              <span className="fold-sheet" />
+              <span className="fold-sheet" />
+              <span className="fold-front">
+                <span className="fold-name">Loading collection</span>
+                <span className="fold-meta">0 documents</span>
+              </span>
+            </span>
+          ))}
         </div>
       )}
 
-      {page.isLoading && (
-        <ul className="card-grid" aria-hidden="true">
-          {Array.from({ length: PLACEHOLDER_COUNT }, (_, index) => (
-            <li key={index} className="folder-card">
-              <FolderArt filled />
-              <span className="folder-card-name">Loading collection</span>
-              <span className="folder-card-meta">0 documents · Updated just now</span>
-            </li>
-          ))}
-        </ul>
-      )}
-
       {page.isError && (
-        <EmptyList title="Couldn't load collections" description={page.errorMessage} icon={<Icon.TriangleAlert size={20} className="t-danger" />}>
+        <div role="alert" className="pn docs-empty">
+          <p className="t-sub">{page.errorMessage}</p>
           <Button variant="secondary" onClick={() => page.refetch()}>
             Try again
           </Button>
-        </EmptyList>
+        </div>
       )}
 
-      {hasNoCollections && !page.isSearching && (
-        <EmptyList
-          title="No collections yet"
-          description="Create a collection, then upload documents to start asking questions."
-          icon={<Icon.FolderPlus size={20} />}
-        >
+      {page.items.length > 0 && (
+        <FolderGrid
+          items={page.items}
+          openId={selected?.resourceId}
+          checkedIds={selection.ids}
+          canCheck={page.canChange}
+          onOpen={(next) => navigate({ to: routes.collection(next.resourceId) })}
+          onCheck={(next) => selection.handleToggle(next.resourceId)}
+          onPick={selection.setIds}
+        />
+      )}
+
+      {!page.isLoading && !page.isError && page.items.length === 0 && page.isSearching && (
+        <p className="t-sub no-match">No collection matches “{page.query.trim()}”.</p>
+      )}
+
+      {!page.isLoading && !page.isError && page.items.length === 0 && !page.isSearching && (
+        <EmptyList title="No collections yet" description="Create one, then drop in documents to start asking questions." icon={<Icon.Library size={20} />}>
           {page.canChange && (
             <Button variant="primary" icon={<Icon.Plus size={16} />} onClick={() => page.setCreating(true)}>
               New collection
@@ -67,15 +95,9 @@ const Collections = () => {
         </EmptyList>
       )}
 
-      {hasNoCollections && page.isSearching && <p className="t-sub py-8 text-center">No collections match “{page.query.trim()}”.</p>}
+      {selected && <CollectionDocuments key={selected.resourceId} collection={selected} canDelete={page.canChange} onDeleteCollection={page.deletion.ask} />}
 
-      {page.items.length > 0 && (
-        <ul className="card-grid">
-          {page.items.map((collection) => (
-            <CollectionCard key={collection.resourceId} collection={collection} canDelete={page.canChange} onDelete={page.deletion.ask} />
-          ))}
-        </ul>
-      )}
+      <FolderDock selectedCount={selection.ids.length} deletedCount={page.bulk.waiting.length} onDelete={handleDeleteChecked} onClear={selection.handleClear} onUndo={page.bulk.undo} />
 
       {page.isCreating && <NewCollectionDialog onClose={() => page.setCreating(false)} />}
 

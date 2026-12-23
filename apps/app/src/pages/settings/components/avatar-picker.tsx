@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import { Button } from "@cloudflare/kumo";
+import { Button } from "@/components/ui/button";
 
 import { Avatar } from "@/components/shared/person";
 import { Notification } from "@/components/ui/custom-toast";
@@ -37,7 +37,7 @@ export const AvatarPicker = () => {
     });
 
   return (
-    <div className="row flex-nowrap gap-3.5">
+    <div className="set-avatar">
       <Avatar name={user?.name ?? ""} src={avatar} large />
       <input
         ref={input}

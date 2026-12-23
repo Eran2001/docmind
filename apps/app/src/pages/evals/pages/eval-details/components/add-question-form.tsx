@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button, Input, Select } from "@cloudflare/kumo";
+import { Select } from "@cloudflare/kumo";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/field";
 
 import type { RatedAnswer } from "@/types";
 

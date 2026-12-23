@@ -1,9 +1,11 @@
 import { useParams } from "@tanstack/react-router";
-import { Button, LinkButton } from "@cloudflare/kumo";
 
 import * as Icon from "@/components/icons";
+import { EmptyList } from "@/components/shared/empty-list";
 import { PageShell } from "@/components/shared/page-shell";
+import { Button, LinkButton } from "@/components/ui/button";
 
+import { CHAT_SUGGESTIONS } from "@/config/constants";
 import { routes } from "@/config/routes";
 import { useCitationStore } from "@/stores/citation-store";
 
@@ -11,95 +13,47 @@ import { AssistantMessage } from "./components/assistant-message";
 import { ChatEmpty } from "./components/chat-empty";
 import { CitationPanel } from "./components/citation-panel";
 import { Composer } from "./components/composer";
-import { ConversationList } from "./components/conversation-list";
 import { ConversationsDialog } from "./components/conversations-dialog";
-import { SourceDialog } from "./components/source-dialog";
+import { ThreadLine } from "./components/thread-line";
 import { UserMessage } from "./components/user-message";
 import { useCollectionChat } from "./use-collection-chat";
-
-const WIDE_ENOUGH_FOR_LABELS = 520;
 
 const CollectionChat = () => {
   const { id, conversationId } = useParams({ strict: false }) as { id: string; conversationId?: string };
   const chat = useCollectionChat(id, conversationId);
   const name = chat.collection?.name ?? "this collection";
-  const title = conversationId ? (chat.conversation?.title ?? "Chat") : "New chat";
   const list = chat.conversationsQuery;
   const closePanel = () => useCitationStore.getState().closePanel();
-
-  const conversationList = (
-    <ConversationList
-      collectionId={id}
-      conversations={chat.conversations}
-      isLoading={list.isPending}
-      hasMore={list.hasNextPage}
-      isLoadingMore={list.isFetchingNextPage}
-      onLoadMore={() => void list.fetchNextPage()}
-      activeId={conversationId}
-    />
-  );
-
-  const sourcePanel = (
-    <CitationPanel
-      collectionId={id}
-      citation={chat.selectedCitation}
-      citations={chat.selectedMessage?.citations ?? []}
-      onSelect={(marker) => chat.selected && chat.handleCite(chat.selected.messageId, marker)}
-      onClose={closePanel}
-    />
-  );
+  const openPanel = () => useCitationStore.getState().openPanel();
+  const asked = new Set(chat.messages.filter((message) => message.role === "user").map((message) => message.content));
+  const suggestions = CHAT_SUGGESTIONS.filter((question) => !asked.has(question)).slice(0, 2);
+  const threadKey = `${chat.selected ? `${chat.selected.messageId}:${chat.selected.marker}` : "none"}:${chat.paneState}`;
 
   return (
-    <PageShell
-      crumbs={[{ label: "Collections", to: routes.collections }, { label: chat.collection?.name ?? "…", to: routes.collection(id) }, { label: title }]}
-      isLoading={false}
-      fill
-    >
-      <div ref={chat.rootRef} className="chat">
-        {chat.isListInline && (
-          <aside aria-label="Conversations" className="chat-left">
-            {conversationList}
-          </aside>
-        )}
-
-        <section className="chat-thread">
-          <div className="chat-bar">
-            <h1 className="t-card truncate">{title}</h1>
-            <div className="row flex-none">
-              {!chat.isListInline && (
-                <Button variant="ghost" shape="square" aria-label="Conversations" icon={<Icon.Clock size={16} />} onClick={() => chat.setListOpen(true)} />
-              )}
-              <Button
-                variant="secondary"
-                size="sm"
-                aria-pressed={chat.isPanelOpen}
-                icon={<Icon.PanelRight size={16} />}
-                onClick={() => useCitationStore.getState().togglePanel(chat.isPanelOpen)}
-              >
-                {chat.width >= WIDE_ENOUGH_FOR_LABELS && "Sources"}
-              </Button>
-            </div>
+    <PageShell isLoading={false} fill>
+      <div ref={chat.rootRef} className="chat" data-pane={chat.paneState}>
+        <section className="conv" aria-label="Conversation">
+          <div className="bar1">
+            <h1>{name}</h1>
+            <Button variant="ghost" shape="square" aria-label="Earlier chats" icon={<Icon.Clock size={20} />} onClick={() => chat.setListOpen(true)} />
+            <Button variant="ghost" shape="square" className="src-toggle" aria-label="Show source" icon={<Icon.PanelRight size={20} />} onClick={openPanel} />
+            <LinkButton variant="secondary" href={routes.chat(id)} icon={<Icon.Plus size={20} />}>
+              New chat
+            </LinkButton>
           </div>
 
-          <div ref={chat.scroll.ref} onScroll={chat.scroll.handleScroll} className="chat-scroll" data-lenis-prevent>
-            {chat.isThreadLoading && <p className="t-sub py-12 text-center">Loading the conversation…</p>}
+          <div ref={chat.scroll.ref} onScroll={chat.scroll.handleScroll} className="log" data-lenis-prevent aria-live="polite">
+            {chat.isThreadLoading && <p className="t-sub">Loading the conversation…</p>}
 
             {chat.isNotFound && (
-              <div className="chat-empty">
-                <span className="state-icon">
-                  <Icon.MessageSquare size={20} />
-                </span>
-                <h2 className="t-page">Conversation not found</h2>
-                <p className="state-text">It may have been deleted.</p>
+              <EmptyList title="Conversation not found" description="It may have been deleted." icon={<Icon.MessageSquare size={20} />}>
                 <LinkButton variant="primary" href={routes.chat(id)}>
                   Start a new chat
                 </LinkButton>
-              </div>
+              </EmptyList>
             )}
 
-            {chat.isEmpty && !chat.isThreadLoading && !chat.isNotFound && (
-              <ChatEmpty collectionId={id} collectionName={name} readyDocuments={chat.isDocumentsLoading ? 1 : chat.readyDocuments} onAsk={chat.handleSend} />
-            )}
+            {chat.isEmpty && !chat.isThreadLoading && !chat.isNotFound && <ChatEmpty collectionId={id} collectionName={name} readyDocuments={chat.isDocumentsLoading ? 1 : chat.readyDocuments} />}
 
             {(chat.messages.length > 0 || chat.showPending) && (
               <div className="thread">
@@ -147,26 +101,25 @@ const CollectionChat = () => {
           <Composer
             streaming={!!chat.streaming}
             disabled={chat.hasNoReadyDocuments || chat.isThreadLoading || chat.isNotFound}
-            placeholder={
-              chat.hasNoReadyDocuments
-                ? "Upload a document to start chatting"
-                : chat.width >= WIDE_ENOUGH_FOR_LABELS
-                  ? `Ask anything about ${name}…`
-                  : "Ask about this collection…"
-            }
+            placeholder={chat.hasNoReadyDocuments ? "Upload a document to start chatting" : `Ask anything about ${name}…`}
+            suggestions={suggestions}
             onSend={chat.handleSend}
             onStop={chat.stop}
           />
         </section>
 
-        {chat.isPanelInline && chat.isPanelOpen && (
-          <aside aria-label="Source" className="chat-right">
-            {sourcePanel}
-          </aside>
-        )}
+        <CitationPanel
+          collectionId={id}
+          citation={chat.selectedCitation}
+          citations={chat.selectedMessage?.citations ?? []}
+          isOpen={chat.isPaneOpen}
+          onSelect={(marker) => chat.selected && chat.handleCite(chat.selected.messageId, marker)}
+          onClose={closePanel}
+        />
+        <ThreadLine rootRef={chat.rootRef} watch={threadKey} />
       </div>
 
-      {!chat.isListInline && chat.isListOpen && (
+      {chat.isListOpen && (
         <ConversationsDialog
           collectionId={id}
           conversations={chat.conversations}
@@ -176,16 +129,6 @@ const CollectionChat = () => {
           onLoadMore={() => void list.fetchNextPage()}
           activeId={conversationId}
           onClosed={() => chat.setListOpen(false)}
-        />
-      )}
-
-      {!chat.isPanelInline && chat.isPanelOpen && (
-        <SourceDialog
-          collectionId={id}
-          citation={chat.selectedCitation}
-          citations={chat.selectedMessage?.citations ?? []}
-          onSelect={(marker) => chat.selected && chat.handleCite(chat.selected.messageId, marker)}
-          onClosed={closePanel}
         />
       )}
     </PageShell>

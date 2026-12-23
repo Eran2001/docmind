@@ -1,25 +1,18 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import type { Message } from "@/types";
 
 import { useAutoScroll } from "@/hooks/use-auto-scroll";
-import { useElementWidth } from "@/hooks/use-element-width";
 import { useConversation, useConversations, useSendMessage } from "@/queries/chat-queries";
 import { useCollection } from "@/queries/collections-queries";
 import { useDocuments } from "@/queries/documents-queries";
 import { useChatStore } from "@/stores/chat-store";
 import { useCitationStore } from "@/stores/citation-store";
 
-/** Widths (px) of the chat area from which the conversation list and the source panel sit beside the thread. */
-const LIST_INLINE_MIN = 860;
-const PANEL_INLINE_MIN = 1020;
 const NO_MESSAGES: Message[] = [];
 
 export const useCollectionChat = (collectionId: string, conversationId?: string) => {
-  const [rootRef, measured] = useElementWidth<HTMLDivElement>();
-  const width = measured ?? 1280;
-  const isListInline = width >= LIST_INLINE_MIN;
-  const isPanelInline = width >= PANEL_INLINE_MIN;
+  const rootRef = useRef<HTMLDivElement>(null);
 
   const collection = useCollection(collectionId);
   const documents = useDocuments(collectionId);
@@ -34,7 +27,8 @@ export const useCollectionChat = (collectionId: string, conversationId?: string)
   const panelPreference = useCitationStore((state) => state.panelOpen);
   const [isListOpen, setListOpen] = useState(false);
 
-  const isPanelOpen = panelPreference ?? isPanelInline;
+  // Beside the thread the source is always there; on a narrow screen it slides over it once a citation is opened.
+  const isPaneOpen = panelPreference === true;
   const messages = conversation.data?.messages ?? NO_MESSAGES;
   const showPending = !!streaming && (!conversationId || streaming.conversationId === conversationId || streaming.conversationId === "");
 
@@ -74,10 +68,8 @@ export const useCollectionChat = (collectionId: string, conversationId?: string)
 
   return {
     rootRef,
-    width,
-    isListInline,
-    isPanelInline,
-    isPanelOpen,
+    isPaneOpen,
+    paneState: panelPreference === null ? "auto" : panelPreference ? "open" : "closed",
     isListOpen,
     setListOpen,
     collection: collection.data,

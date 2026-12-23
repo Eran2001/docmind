@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Button } from "@cloudflare/kumo";
 
 import type { Message } from "@/types";
 
@@ -28,10 +27,13 @@ interface MessageActionsProps {
   stoppedTokens?: number;
 }
 
+/** Under each answer: whether it came from your documents, then thumbs, copy, and what it cost. */
 export const MessageActions = ({ message, conversationId, stoppedTokens }: MessageActionsProps) => {
   const [copied, setCopied] = useState(false);
   const feedback = useSendFeedback(conversationId);
   const isUp = message.feedback?.rating === 1;
+  const count = message.citations.length;
+  const hasSources = count > 0;
 
   const handleCopy = async () => {
     try {
@@ -44,27 +46,25 @@ export const MessageActions = ({ message, conversationId, stoppedTokens }: Messa
   };
 
   return (
-    <div className="row -ml-1.5 gap-0.5">
-      <Button
-        variant="ghost"
-        size="sm"
-        shape="square"
-        aria-label="Good answer"
-        aria-pressed={isUp}
-        disabled={feedback.isPending}
-        icon={<Icon.ThumbsUp size={16} />}
-        onClick={() => !isUp && feedback.mutate({ messageId: message.id, rating: 1 })}
-      />
-      <FeedbackPopover message={message} conversationId={conversationId} />
-      <Button
-        variant="ghost"
-        size="sm"
-        shape="square"
-        aria-label="Copy answer"
-        icon={copied ? <Icon.Check size={16} /> : <Icon.Copy size={16} />}
-        onClick={handleCopy}
-      />
-      <span className="t-small t-code ml-auto pl-3 whitespace-nowrap">{formatMeta(message, stoppedTokens)}</span>
+    <div className="answer-foot">
+      <span className={hasSources ? "status status-ok" : "status"}>
+        <span className={hasSources ? "meter meter-3" : "meter"} aria-hidden>
+          <i />
+          <i />
+          <i />
+        </span>
+        {hasSources ? `Cited from ${count} ${count === 1 ? "passage" : "passages"}` : "Not in your documents"}
+      </span>
+      <span className="answer-meta">{formatMeta(message, stoppedTokens)}</span>
+      <span className="answer-tools">
+        <button type="button" className="icon-btn" aria-label="Helpful" aria-pressed={isUp} disabled={feedback.isPending} onClick={() => !isUp && feedback.mutate({ messageId: message.id, rating: 1 })}>
+          <Icon.ThumbsUp size={19} />
+        </button>
+        <FeedbackPopover message={message} conversationId={conversationId} />
+        <button type="button" className="icon-btn" aria-label="Copy answer" onClick={handleCopy}>
+          {copied ? <Icon.Check size={19} /> : <Icon.Copy size={19} />}
+        </button>
+      </span>
     </div>
   );
 };

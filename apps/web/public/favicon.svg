@@ -1,8 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="DocMind">
-  <rect width="32" height="32" rx="8" fill="#5B50E6"/>
-  <path d="M10.5 6.5h8.1l4.9 4.9v12.6a2.5 2.5 0 0 1-2.5 2.5H10.5A2.5 2.5 0 0 1 8 24V9a2.5 2.5 0 0 1 2.5-2.5Z" fill="#fff"/>
-  <path d="M18.6 6.5v3.2a1.7 1.7 0 0 0 1.7 1.7h3.2" fill="#D9D6FA"/>
-  <rect x="11" y="12.2" width="6" height="1.8" rx=".9" fill="#B9B4F2"/>
-  <rect x="11" y="15.8" width="10.4" height="3.2" rx="1.2" fill="#FFD84D"/>
-  <rect x="11" y="20.8" width="7.4" height="1.8" rx=".9" fill="#B9B4F2"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" width="32" height="32" role="img" aria-label="DocMind">
+  <rect width="34" height="34" rx="9" fill="#5753EE"/>
+  <path d="M9 7h11l5 5v15H9z" fill="#fff"/>
+  <rect x="6" y="15.5" width="17" height="5.5" rx="1.6" fill="#FFE14D"/>
 </svg>

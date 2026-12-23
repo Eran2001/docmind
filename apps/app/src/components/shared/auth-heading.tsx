@@ -1,12 +1,11 @@
 interface AuthHeadingProps {
   title: string;
-  description: string;
-  centred?: boolean;
+  description?: string;
 }
 
-export const AuthHeading = ({ title, description, centred = false }: AuthHeadingProps) => (
-  <div className={centred ? "grid gap-1.5 text-center" : "grid gap-1.5"}>
-    <h1 className="t-page">{title}</h1>
-    <p className="t-sub">{description}</p>
-  </div>
+export const AuthHeading = ({ title, description }: AuthHeadingProps) => (
+  <>
+    <h1 className="auth-title">{title}</h1>
+    {description && <p className="t-sub auth-lede">{description}</p>}
+  </>
 );

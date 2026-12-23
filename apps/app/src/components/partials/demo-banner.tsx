@@ -1,4 +1,4 @@
-import { Button } from "@cloudflare/kumo";
+import { Button } from "@/components/ui/button";
 
 import { useLeaveDemo } from "@/hooks/use-leave-demo";
 import { useDemo } from "@/queries/auth-queries";
@@ -12,9 +12,9 @@ export const DemoBanner = () => {
   if (!demo) return null;
 
   return (
-    <div role="status" className="row hidden gap-3 pr-2 sm:flex">
+    <div role="status" className="demo-banner">
       <span className="badge badge-dot tone-mark">Demo</span>
-      <span className="t-note hidden lg:inline">
+      <span className="t-sub">
         {plural(demo.questionsLeft, "question", "questions")} and {plural(demo.uploadsLeft, "upload", "uploads")} left
       </span>
       <Button size="sm" variant="primary" onClick={() => leave("register")}>

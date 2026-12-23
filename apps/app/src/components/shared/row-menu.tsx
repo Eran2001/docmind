@@ -1,12 +1,13 @@
-import type { MouseEvent } from "react";
-import { Button, DropdownMenu } from "@cloudflare/kumo";
-import { type LucideIcon } from "lucide-react";
+import type { ComponentType, MouseEvent } from "react";
+import { DropdownMenu } from "@cloudflare/kumo";
+import { Button } from "@/components/ui/button";
+
 
 import * as Icon from "@/components/icons";
 
 export interface RowAction {
   label: string;
-  icon: LucideIcon;
+  icon: ComponentType<{ size?: number }>;
   onSelect: () => void;
   danger?: boolean;
   disabled?: boolean;

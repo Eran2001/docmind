@@ -1,0 +1,218 @@
+/* Scroll motion: the pinned hero, the sentence that fills in, the pile of passages, the liquid seams. Every rule here keeps the page whole when the script does not run. */
+@layer components {
+  /* The page opens with its pieces rising in one after another. */
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+  }
+  .hero-kicker,
+  .hero-title > span {
+    animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .hero-title > span:nth-child(1) {
+    animation-delay: 0.08s;
+  }
+  .hero-title > span:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .hero-dim {
+    position: absolute;
+    inset: 0;
+    z-index: 8;
+    background: var(--night);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Everything after the hero lies over it, so the hero can stay put underneath. */
+  /* Behind the hero, so the strips beside it while it shrinks are dark, not white. */
+  .site {
+    background: var(--night);
+  }
+  main {
+    position: relative;
+    z-index: 2;
+  }
+  /* Sections paint their own background, so the rounded tops below show what lies under them, not a white strip. */
+  :where(.section) {
+    background: #fff;
+  }
+  .foot {
+    position: relative;
+    z-index: 2;
+  }
+  .section,
+  .cta {
+    position: relative;
+  }
+  @container site (min-width: 57rem) {
+    .hero {
+      position: sticky;
+      top: 0;
+    }
+  }
+
+  /* The statement rides up over the hero with rounded top corners, and its words start dim. */
+  .statement {
+    position: relative;
+    border-radius: 2.5rem 2.5rem 0 0;
+    margin-top: -2.5rem;
+  }
+  .statement .w {
+    color: color-mix(in srgb, var(--paper) calc(var(--on, 1) * 100%), var(--night-edge));
+  }
+  .statement .hl .w {
+    color: color-mix(in srgb, var(--mark-ink) calc(var(--on, 1) * 100%), var(--night-edge));
+  }
+  .statement .hl {
+    background: linear-gradient(transparent 15%, color-mix(in srgb, var(--mark) calc(var(--hl, 1) * 100%), transparent) 15% 95%, transparent 95%);
+  }
+
+  /* The pile: tall while it plays so the stage can stay in view, the cards already landed when it does not. */
+  .pile {
+    position: relative;
+    background: var(--blue);
+    color: #fff;
+    --card-size: clamp(0.6875rem, 1.1cqw, 1rem);
+  }
+  .pile[data-live="true"] {
+    height: 460svh;
+  }
+  .pile-stage {
+    position: relative;
+    height: 100svh;
+    overflow: clip;
+  }
+  .pile[data-live="true"] .pile-stage {
+    position: sticky;
+    top: 0;
+  }
+  .pile-title {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    font-size: clamp(4rem, 13cqw, 13rem);
+    font-weight: 600;
+    line-height: 0.96;
+    letter-spacing: -0.052em;
+    text-align: center;
+    transform-origin: 50% 50%;
+  }
+  .pile-title > span {
+    display: block;
+  }
+  .pile-title .hl-big {
+    font-style: normal;
+    padding: 0 0.09em;
+  }
+  .pile-card {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    margin: 0;
+    padding: 1.4em 1.5em 1.6em;
+    border-radius: 0.9em;
+    background: #fff;
+    color: var(--paper-ink);
+    font-size: var(--card-size);
+    transform: translate(-50%, -50%) translate(calc(var(--x) * 1cqw), calc(var(--y) * 1svh)) rotate(calc(var(--turn) * 1deg));
+    box-shadow: 0 1.8em 3.6em -1.7em rgb(10 8 70 / 0.6);
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+  .pile-card figcaption {
+    padding-bottom: 1em;
+    font-size: 0.85em;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+  .pile-card p {
+    font-family: var(--font-serif);
+    font-size: 1.45em;
+    line-height: 1.45;
+  }
+  .pile-shade {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--night);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* The liquid seam between two sections. It is as wide as the page and sits just above the line where they meet. */
+  .seam {
+    position: relative;
+    z-index: 6;
+    height: 0;
+    pointer-events: none;
+  }
+  .seam-svg {
+    position: absolute;
+    left: 0;
+    bottom: -0.125rem;
+    width: 100%;
+    display: block;
+    overflow: visible;
+  }
+}
+
+@layer components {
+  /* The top bar: one bar that stays at the top and is see-through, tinted with the colour of whatever is under it. */
+  .topbar {
+    --bar-bg: var(--blue);
+    --bar-ink: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: 0;
+  }
+  .topbar[data-tone="hero"] .topbar-in {
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .topbar[data-tone="night"] {
+    --bar-bg: var(--night);
+  }
+  .topbar[data-tone="light"] {
+    --bar-bg: #fff;
+    --bar-ink: var(--ink);
+  }
+  .topbar[data-tone="mark"] {
+    --bar-bg: var(--mark);
+    --bar-ink: var(--mark-ink);
+  }
+  .topbar-in {
+    padding: 0 max(1.25rem, 5cqw);
+    background: color-mix(in srgb, var(--bar-bg) 58%, transparent);
+    color: var(--bar-ink);
+    -webkit-backdrop-filter: blur(0.875rem) saturate(1.3);
+    backdrop-filter: blur(0.875rem) saturate(1.3);
+    transition: background 0.35s, color 0.35s;
+  }
+  .topbar[data-tone="light"] .brand-mark rect:first-child,
+  .topbar[data-tone="mark"] .brand-mark rect:first-child {
+    fill: var(--blue);
+  }
+  .topbar[data-tone="light"] .brand-mark path,
+  .topbar[data-tone="mark"] .brand-mark path {
+    fill: #fff;
+  }
+  .topbar[data-tone="light"] .nav .btn,
+  .topbar[data-tone="mark"] .nav .btn {
+    background: var(--ink);
+    color: #fff;
+  }
+  .topbar[data-tone="light"] .nav-link:hover,
+  .topbar[data-tone="mark"] .nav-link:hover {
+    border-color: var(--blue);
+  }
+}

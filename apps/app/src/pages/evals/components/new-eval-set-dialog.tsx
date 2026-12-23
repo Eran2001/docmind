@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Input, InputArea, Select } from "@cloudflare/kumo";
+import { Select } from "@cloudflare/kumo";
+import { Input, InputArea } from "@/components/ui/field";
 
 import { FormDialog } from "@/components/shared/form-dialog";
 import { Notification } from "@/components/ui/custom-toast";

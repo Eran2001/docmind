@@ -1,20 +1,25 @@
-import { Eyebrow } from "@/components/shared/eyebrow";
+import { PlusIcon } from "@/components/shared/icons";
 
 import { FAQ } from "@/constant/faq-data";
 
 export const Faq = () => (
-  <section id="faq" className="section section-narrow" aria-labelledby="faq-title">
-    <Eyebrow>FAQ</Eyebrow>
-    <h2 id="faq-title" className="section-title">
-      Questions people ask first
-    </h2>
-    <div className="faq">
-      {FAQ.map((item) => (
-        <details key={item.question}>
-          <summary>{item.question}</summary>
-          <p>{item.answer}</p>
-        </details>
-      ))}
+  <section className="section" id="faq">
+    <div className="wrap split split-top">
+      <div>
+        <p className="eyebrow">FAQ</p>
+        <h2 className="h2-top">Questions people ask first</h2>
+      </div>
+      <div>
+        {FAQ.map((item, position) => (
+          <details key={item.question} className="faq" open={position === 0}>
+            <summary>
+              {item.question}
+              <PlusIcon size={26} />
+            </summary>
+            <p className="lead">{item.answer}</p>
+          </details>
+        ))}
+      </div>
     </div>
   </section>
 );

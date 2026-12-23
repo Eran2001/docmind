@@ -1,19 +1,17 @@
-import type { EvalScore } from "@/types/content";
+export interface ExampleMetric {
+  name: string;
+  value: string;
+  change: string;
+  /** Flat changes read as neutral, the rest as good. */
+  isFlat: boolean;
+}
 
-export const EVAL_RUN = {
-  title: "Handbook and FAQ basics",
-  tag: "Example run",
-  question: "Can contractors enroll in the health plan?",
-  expected: "No, employees only.",
-  generated: "No. The health plan is open to employees only, so contractors can't enroll.",
-  reasoning: "Matches the expected answer and is supported by the retrieved passage.",
-} as const;
-
-export const EVAL_SCORES: EvalScore[] = [
-  { label: "Correctness", value: "0.92", change: "+4%", isUp: true },
-  { label: "Faithfulness", value: "0.96", change: "+2%", isUp: true },
-  { label: "Retrieval hit rate", value: "1.00", change: "0%", isUp: true },
-  { label: "Cost", value: "$0.021", change: "−12%", isUp: true },
+/** An example run, labelled as one on the page. */
+export const EXAMPLE_METRICS: ExampleMetric[] = [
+  { name: "Correctness", value: "0.92", change: "+4%", isFlat: false },
+  { name: "Faithfulness", value: "0.96", change: "+2%", isFlat: false },
+  { name: "Retrieval hit rate", value: "1.00", change: "0%", isFlat: true },
+  { name: "Cost", value: "$0.021", change: "−12%", isFlat: false },
 ];
 
 export const EVAL_POINTS = [

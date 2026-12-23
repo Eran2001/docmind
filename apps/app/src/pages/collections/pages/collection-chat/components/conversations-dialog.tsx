@@ -1,4 +1,4 @@
-import { Button } from "@cloudflare/kumo";
+import { Button } from "@/components/ui/button";
 
 import { Modal } from "@/components/shared/modal";
 import { OverlayHeading } from "@/components/shared/overlay-heading";

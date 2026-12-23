@@ -23,15 +23,15 @@ export const TopUsersCard = ({ users, isLoading }: TopUsersCardProps) => {
   const top = rows.reduce((most, user) => Math.max(most, user.costUsd), 0);
 
   return (
-    <section className="panel panel-column" aria-labelledby="top-users-title">
-      <div className="panel-pad row justify-between">
+    <section className="pn" aria-labelledby="top-users-title">
+      <div className="pn-head">
         <h2 id="top-users-title" className="t-section">
           Top 10 users
         </h2>
         <span className="t-note">by cost</span>
       </div>
       <div className="table-scroll" data-lenis-prevent-horizontal>
-        <table className="data-table data-table-grid">
+        <table className="data-table">
           <thead>
             <tr>
               <th>User</th>

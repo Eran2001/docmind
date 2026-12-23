@@ -15,8 +15,9 @@ const Demo = lazyRouteComponent(() => import("./pages/auth/demo"));
 
 /* DEFAULT */
 const Collections = lazyRouteComponent(() => import("./pages/collections"));
-const CollectionDetails = lazyRouteComponent(() => import("./pages/collections/pages/collection-details"));
+const CollectionDetails = lazyRouteComponent(() => import("./pages/collections"));
 const CollectionChat = lazyRouteComponent(() => import("./pages/collections/pages/collection-chat"));
+const ChatHome = lazyRouteComponent(() => import("./pages/chat"));
 const Evals = lazyRouteComponent(() => import("./pages/evals"));
 const EvalDetails = lazyRouteComponent(() => import("./pages/evals/pages/eval-details"));
 const Usage = lazyRouteComponent(() => import("./pages/usage"));
@@ -88,6 +89,11 @@ const collectionChatRoute = createRoute({
   path: "/collections/$id/chat/{-$conversationId}",
   component: CollectionChat,
 });
+const chatHomeRoute = createRoute({
+  getParentRoute: () => shellRoute,
+  path: routes.chatHome,
+  component: ChatHome,
+});
 const evalsRoute = createRoute({
   getParentRoute: () => shellRoute,
   path: routes.evals,
@@ -122,6 +128,7 @@ const routeTree = rootRoute.addChildren([
     collectionsRoute,
     collectionDetailsRoute,
     collectionChatRoute,
+    chatHomeRoute,
     evalsRoute,
     evalDetailsRoute,
     usageRoute,

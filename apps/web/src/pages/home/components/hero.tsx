@@ -1,27 +1,18 @@
-import { ButtonLink } from "@/components/shared/button-link";
-import { Eyebrow } from "@/components/shared/eyebrow";
-
-import { HERO } from "@/constant/hero-data";
-import { APP_LINKS } from "@/constant/site-data";
-
-import { ProductWindow } from "./product-window";
+import { HeroFloat } from "./hero-float";
 
 export const Hero = () => (
-  <section className="hero" aria-labelledby="hero-title">
-    <div className="hero-copy">
-      <Eyebrow>{HERO.eyebrow}</Eyebrow>
-      <h1 id="hero-title" className="hero-title">
-        Ask your documents. <mark className="mark">Check every answer.</mark>
+  <header className="hero" id="top">
+    <div className="wrap">
+      <div className="hero-bar" aria-hidden="true" />
+      <p className="hero-kicker">Chat with your own documents</p>
+      <h1 className="hero-title">
+        <span>Ask your documents.</span>
+        <span>
+          <i className="hl hl-big">Check every answer.</i>
+        </span>
       </h1>
-      <p className="lead">{HERO.lead}</p>
-      <div className="hero-actions">
-        <ButtonLink href={APP_LINKS.demo}>Try the demo</ButtonLink>
-        <ButtonLink href={APP_LINKS.register} variant="outline">
-          Create an account
-        </ButtonLink>
-      </div>
-      <p className="hero-note">{HERO.note}</p>
+      <HeroFloat />
     </div>
-    <ProductWindow />
-  </section>
+    <div className="hero-dim" aria-hidden="true" />
+  </header>
 );

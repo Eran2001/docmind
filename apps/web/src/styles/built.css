@@ -1,0 +1,122 @@
+@layer components {
+  .built-head {
+    padding: 0.875rem 0 4rem;
+  }
+  .lead-night {
+    color: var(--night-text);
+  }
+  .diagram-scroll {
+    overflow-x: auto;
+    padding: 0.25rem 0 3.5rem;
+  }
+  .diagram {
+    position: relative;
+    margin: 0 auto;
+  }
+  .diagram-lines {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+  }
+  .edge {
+    fill: none;
+    stroke: var(--night-edge);
+    stroke-width: 2;
+    transition: stroke 0.35s;
+  }
+  .edge-on {
+    stroke: var(--lilac);
+  }
+  .node {
+    position: absolute;
+    height: 5.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 1rem;
+    background: var(--night-raised);
+    color: #fff;
+    border: 0.09375rem solid var(--night-line);
+    font-size: 1.1875rem;
+    line-height: 1.35;
+    transition:
+      background 0.35s,
+      border-color 0.35s;
+  }
+  .node b {
+    font-weight: 600;
+  }
+  .node-detail {
+    font-size: 1rem;
+    color: #d3d2f5;
+  }
+  .node-on {
+    background: var(--blue);
+    border-color: #8582ff;
+  }
+  .path {
+    display: block;
+    width: 100%;
+    padding: 1.75rem 0;
+    border-top: 0.09375rem solid var(--night-line);
+    color: #fff;
+  }
+  .path:last-child {
+    border-bottom: 0.09375rem solid var(--night-line);
+  }
+  .path-head {
+    display: block;
+    padding-bottom: 1rem;
+  }
+  .path-head b {
+    padding-right: 0.875rem;
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .path-head span {
+    color: var(--night-text);
+  }
+  .path-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0 1rem;
+    border-radius: 1.25rem;
+    background: var(--night-raised);
+    border: 0.09375rem solid var(--night-line);
+    font-size: 1rem;
+    color: #e9e9f6;
+    transition:
+      background 0.35s,
+      border-color 0.35s;
+  }
+  .path[aria-pressed="true"] .pill {
+    border-color: #6d69f2;
+    background: #25234f;
+  }
+  .path .pill.pill-mark {
+    background: var(--mark);
+    border-color: var(--mark);
+    color: var(--mark-ink);
+    font-weight: 600;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(14.375rem, 100%), 1fr));
+    gap: 2.5rem;
+    padding-top: 4.5rem;
+    font-size: 1.0625rem;
+    color: var(--night-text);
+  }
+  .facts h3 {
+    padding-bottom: 0.625rem;
+    color: #fff;
+  }
+}

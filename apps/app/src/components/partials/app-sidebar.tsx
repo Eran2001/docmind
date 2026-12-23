@@ -1,52 +1,63 @@
-import { useLocation } from "@tanstack/react-router";
-import { Sidebar } from "@cloudflare/kumo";
+import { Link, useLocation, useParams } from "@tanstack/react-router";
 
-import { SidebarUser } from "@/components/partials/user-profile";
+import * as Icon from "@/components/icons";
+import { AccountMenu } from "@/components/partials/account-menu";
+import { DemoBanner } from "@/components/partials/demo-banner";
+import { SidebarTree } from "@/components/partials/sidebar-tree";
+import { DocMindLogo } from "@/components/shared/docmind-logo";
 
-import { SECTIONS, type NavItem } from "@/constant/sidebar-nav-links";
+import { routes } from "@/config/routes";
+import { NAV_ITEMS } from "@/constant/sidebar-nav-links";
+import { useCollections } from "@/queries/collections-queries";
 import { useMe } from "@/queries/auth-queries";
+import { useThemeStore } from "@/stores/theme-store";
 
-const NavButton = ({ item }: { item: NavItem }) => {
-  const { pathname } = useLocation();
-  const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+/** The chat page has no list of its own, so its link opens the collection you are in, or else the first one. With none, it opens a page that says what to create. */
+const useChatTarget = () => {
+  const { id } = useParams({ strict: false }) as { id?: string };
+  const collections = useCollections();
+  const first = collections.data?.[0]?.resourceId;
+  const target = id ?? first;
+  return target ? routes.chat(target) : routes.chatHome;
+};
 
+const ThemeButton = () => {
+  const toggleTheme = useThemeStore((state) => state.toggle);
   return (
-    <Sidebar.MenuButton
-      icon={<item.icon size={20} aria-hidden className={active ? "nav-icon nav-icon-active" : "nav-icon"} />}
-      tooltip={item.label}
-      href={item.href}
-      active={active}
-    >
-      <span className="flex-1 truncate">{item.label}</span>
-    </Sidebar.MenuButton>
+    <button type="button" className="icon-btn" aria-label="Switch between dark and light" onClick={toggleTheme}>
+      <Icon.Contrast size={20} />
+    </button>
   );
 };
 
-/** Collapsed, it shows icons only. Hovering it then opens it over the page. */
+/** Desktop: the logo, five places, your collections, and who you are. Phone: the five places along the bottom. */
 export const AppSidebar = () => {
+  const { pathname } = useLocation();
   const { data: user } = useMe();
-  const sections = SECTIONS.map((section) => ({
-    ...section,
-    items: section.items.filter((item) => !item.adminOnly || user?.role === "admin"),
-  })).filter((section) => section.items.length > 0);
+  const chatHref = useChatTarget();
+  const hrefs: Record<string, string> = { Collections: routes.collections, Chat: chatHref, Evals: routes.evals, Usage: routes.usage, "Admin usage": routes.adminUsage, Settings: routes.settings };
 
   return (
-    <Sidebar contentClassName="side-content">
-      <Sidebar.Content>
-        {sections.map((section) => (
-          <Sidebar.Group key={section.label || "main"}>
-            {section.label && <Sidebar.GroupLabel>{section.label}</Sidebar.GroupLabel>}
-            <Sidebar.Menu>
-              {section.items.map((item) => (
-                <NavButton key={item.href} item={item} />
-              ))}
-            </Sidebar.Menu>
-          </Sidebar.Group>
+    <div className="side">
+      <Link to={routes.collections} className="brand">
+        <DocMindLogo size={30} />
+        DocMind
+      </Link>
+      <nav className="navs" aria-label="Main">
+        {NAV_ITEMS.filter((item) => !item.adminOnly || user?.role === "admin").map((item) => (
+          <Link key={item.label} to={hrefs[item.label]} activeOptions={{ exact: true }}
+            data-current={item.match(pathname) ? "" : undefined}>
+            <item.icon size={20} />
+            {item.label}
+          </Link>
         ))}
-      </Sidebar.Content>
-      <Sidebar.Footer className="h-auto flex-col items-stretch gap-1 py-2">
-        <SidebarUser />
-      </Sidebar.Footer>
-    </Sidebar>
+      </nav>
+      <SidebarTree />
+      <DemoBanner />
+      <div className="acc">
+        <AccountMenu name={user?.name ?? ""} />
+        <ThemeButton />
+      </div>
+    </div>
   );
 };

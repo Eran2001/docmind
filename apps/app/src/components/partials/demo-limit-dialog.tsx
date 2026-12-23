@@ -1,4 +1,5 @@
-import { Button, Dialog } from "@cloudflare/kumo";
+import { Dialog } from "@cloudflare/kumo";
+import { Button } from "@/components/ui/button";
 
 import { useLeaveDemo } from "@/hooks/use-leave-demo";
 import { useDemoStore } from "@/stores/demo-store";

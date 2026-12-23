@@ -3,8 +3,8 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import type { EvalSetSummary } from "@/types";
 
 import * as Icon from "@/components/icons";
-import { ScoreMeter } from "@/components/shared/score-meter";
 
+import { isPassing } from "@/constant/eval-pass-mark";
 import { routes } from "@/config/routes";
 import { formatRelative } from "@/utils/format-date";
 
@@ -13,7 +13,7 @@ export const EvalSetTable = ({ sets }: { sets: EvalSetSummary[] }) => {
 
   return (
     <div className="table-scroll" data-lenis-prevent-horizontal>
-      <table className="data-table data-table-grid stagger-rows">
+      <table className="data-table">
         <thead>
           <tr>
             <th>Name</th>
@@ -27,10 +27,10 @@ export const EvalSetTable = ({ sets }: { sets: EvalSetSummary[] }) => {
           {sets.map((set) => (
             <tr key={set.id} className="row-click" onClick={() => navigate({ to: routes.evalSet(set.id) })}>
               <td className="cell-wrap">
-                <Link to={routes.evalSet(set.id)} className="who-name hover:underline" onClick={(event) => event.stopPropagation()}>
+                <Link to={routes.evalSet(set.id)} className="cell-link" onClick={(event) => event.stopPropagation()}>
                   {set.name}
                 </Link>
-                <span className="who-meta max-w-90 truncate">{set.description ?? "No description"}</span>
+                <span className="cell-sub">{set.description ?? "No description"}</span>
               </td>
               <td data-label="Collection">
                 <span className="row flex-nowrap gap-1.5">
@@ -42,7 +42,11 @@ export const EvalSetTable = ({ sets }: { sets: EvalSetSummary[] }) => {
                 {set.questionCount}
               </td>
               <td data-label="Last run score">
-                <ScoreMeter score={set.lastRun?.avgCorrectness} />
+                {set.lastRun?.avgCorrectness === undefined ? (
+                  <span className="t-sub">—</span>
+                ) : (
+                  <span className={isPassing(set.lastRun.avgCorrectness) ? "status status-ok" : "status status-warn"}>{set.lastRun.avgCorrectness.toFixed(2)}</span>
+                )}
               </td>
               <td data-label="Last run" className="t-sub">
                 {set.lastRun ? formatRelative(set.lastRun.finishedAt) : "Never run"}

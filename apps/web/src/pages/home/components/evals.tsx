@@ -1,44 +1,47 @@
-import { Eyebrow } from "@/components/shared/eyebrow";
+import { CheckIcon } from "@/components/shared/icons";
 
-import { EVAL_POINTS, EVAL_RUN, EVAL_SCORES } from "@/constant/evals-data";
+import { EVAL_POINTS, EXAMPLE_METRICS } from "@/constant/evals-data";
 
 export const Evals = () => (
-  <section id="evals" className="section section-split" aria-labelledby="evals-title">
-    <div>
-      <Eyebrow>Evals</Eyebrow>
-      <h2 id="evals-title" className="section-title">
-        Know when quality drops, not after someone complains
-      </h2>
-      <ul className="points">
-        {EVAL_POINTS.map((point) => (
-          <li key={point}>{point}</li>
-        ))}
-      </ul>
+  <section className="section" id="evals">
+    <div className="wrap split">
+      <div>
+        <p className="eyebrow">Evals</p>
+        <h2 className="h2-medium">Know when quality drops, not after someone complains</h2>
+        <ul className="points">
+          {EVAL_POINTS.map((point) => (
+            <li key={point}>
+              <CheckIcon />
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="evp">
+        <div className="evp-head">
+          <h3>Handbook and FAQ basics</h3>
+          <span>Example run</span>
+        </div>
+        <div className="evp-metrics">
+          {EXAMPLE_METRICS.map((metric) => (
+            <div key={metric.name} className="met">
+              <span className="met-name">{metric.name}</span>
+              <b>{metric.value}</b>
+              <span className={metric.isFlat ? "met-change" : "met-change met-good"}>{metric.change}</span>
+            </div>
+          ))}
+        </div>
+        <div className="evp-result">
+          <h3>Can contractors enroll in the health plan?</h3>
+          <dl>
+            <dt>Expected</dt>
+            <dd>No, employees only.</dd>
+            <dt>Generated</dt>
+            <dd>No. The health plan is open to employees only, so contractors can't enroll.</dd>
+          </dl>
+          <p>Matches the expected answer and is supported by the retrieved passage.</p>
+        </div>
+      </div>
     </div>
-    <figure className="eval-card" aria-label="An example eval run">
-      <figcaption>
-        <b>{EVAL_RUN.title}</b>
-        <span className="tag">{EVAL_RUN.tag}</span>
-      </figcaption>
-      <div className="scores">
-        {EVAL_SCORES.map((score) => (
-          <div key={score.label} className="score">
-            <span>{score.label}</span>
-            <b>{score.value}</b>
-            <i className={score.isUp ? "delta delta-up" : "delta"}>{score.change}</i>
-          </div>
-        ))}
-      </div>
-      <div className="eval-row">
-        <p className="eval-q">{EVAL_RUN.question}</p>
-        <p>
-          <span className="eval-label">Expected</span> {EVAL_RUN.expected}
-        </p>
-        <p>
-          <span className="eval-label">Generated</span> {EVAL_RUN.generated}
-        </p>
-        <p className="eval-judge">{EVAL_RUN.reasoning}</p>
-      </div>
-    </figure>
   </section>
 );
